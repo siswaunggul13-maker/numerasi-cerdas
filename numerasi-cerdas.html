@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AR NUMERASI CERDAS – GYMSTAR | Jelajahi Angka, Asah Logika, Raih Bintang!</title>
+
+    <!-- Google Fonts: Fredoka (playful 3D game feel) & Space Grotesk (futuristic UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Futuristic Educational Game CSS -->
+    <style>
+        :root {
+            --bg-deep: #0b0724;
+            --bg-mid: #161042;
+            --electric-blue: #0066ff;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #f43f8e;
+            --gold: #fbbf24;
+            --gold-dark: #d97706;
+            --emerald: #10b981;
+            --card-glass: rgba(24, 18, 66, 0.78);
+            --card-border: rgba(0, 240, 255, 0.28);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 20%, #241468 0%, #100938 55%, #07041c 100%);
+            color: var(--text-main);
+        }
+
+        h1, h2, h3, h4, .font-game {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.4px;
+        }
+
+        .font-tech {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Background Cosmic Canvas */
+        #bg-particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main App Wrapper */
+        #app-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Screen Management */
+        .app-screen {
+            display: none;
+            width: 100%;
+            flex: 1;
+            animation: screenFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .app-screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Futuristic Glass Cards */
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 16px 40px rgba(0, 240, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3D Juicy Game Buttons */
+        .btn-game {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            border-radius: 18px;
+            padding: 12px 24px;
+            border: none;
+            position: relative;
+            transition: all 0.16s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-game:active {
+            transform: translateY(4px) scale(0.98);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+            color: #2e1500;
+            box-shadow: 0 6px 0 #b45309, 0 10px 25px rgba(245, 158, 11, 0.45);
+        }
+        .btn-gold:hover { filter: brightness(1.06); color: #2e1500; }
+        .btn-gold:active { box-shadow: 0 2px 0 #b45309; }
+
+        .btn-cyan {
+            background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%);
+            color: #fff;
+            box-shadow: 0 6px 0 #0369a1, 0 10px 25px rgba(34, 211, 238, 0.35);
+        }
+        .btn-cyan:hover { filter: brightness(1.08); color: #fff; }
+        .btn-cyan:active { box-shadow: 0 2px 0 #0369a1; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%);
+            color: #fff;
+            box-shadow: 0 6px 0 #4c1d95, 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+        .btn-purple:hover { filter: brightness(1.08); color: #fff; }
+        .btn-purple:active { box-shadow: 0 2px 0 #4c1d95; }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            color: #fff;
+            box-shadow: 0 6px 0 #047857, 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+        .btn-emerald:hover { filter: brightness(1.08); color: #fff; }
+        .btn-emerald:active { box-shadow: 0 2px 0 #047857; }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #fff;
+            box-shadow: 0 6px 0 #9f1239, 0 10px 25px rgba(244, 63, 94, 0.35);
+        }
+        .btn-pink:hover { filter: brightness(1.08); color: #fff; }
+        .btn-pink:active { box-shadow: 0 2px 0 #9f1239; }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            backdrop-filter: blur(8px);
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        /* Top Navigation Bar */
+        #top-navbar {
+            background: rgba(11, 7, 36, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 10px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: none;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Splash Screen Special Animations */
+        .splash-logo-ring {
+            width: 140px;
+            height: 140px;
+            border-radius: 36px;
+            background: linear-gradient(135deg, #00f0ff 0%, #0066ff 45%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 45px rgba(0, 240, 255, 0.55), inset 0 0 20px rgba(255, 255, 255, 0.4);
+            animation: floatSlow 3.5s ease-in-out infinite;
+            position: relative;
+        }
+
+        .splash-title {
+            font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #00f0ff, #ffffff, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 8px 30px rgba(0, 240, 255, 0.25);
+        }
+
+        .gymstar-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde047);
+            color: #2b1300;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            padding: 6px 26px;
+            border-radius: 999px;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            letter-spacing: 3px;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.65);
+            animation: pulseGlow 2.2s infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-14px) rotate(2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.55); transform: scale(1); }
+            50% { box-shadow: 0 0 35px rgba(251, 191, 36, 0.95); transform: scale(1.04); }
+        }
+
+        .floating-digit-chip {
+            position: absolute;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+            animation: orbitFloat 6s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        @keyframes orbitFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(12deg); }
+        }
+
+        /* AR Catch Number Container */
+        #ar-stage-container {
+            position: relative;
+            width: 100%;
+            height: 62vh;
+            min-height: 380px;
+            max-height: 620px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 2px solid var(--neon-cyan);
+            background: radial-gradient(circle at center, #1e1b4b 0%, #09061f 100%);
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+        }
+
+        #ar-video-feed {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            z-index: 1;
+        }
+
+        #ar-three-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            z-index: 2;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .ar-hud-overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .ar-mission-banner {
+            background: rgba(11, 7, 36, 0.84);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 10px 18px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            pointer-events: auto;
+        }
+
+        .ar-float-score {
+            position: absolute;
+            z-index: 10;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            pointer-events: none;
+            animation: popUpFade 0.9s ease-out forwards;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+        }
+
+        @keyframes popUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+            40% { opacity: 1; transform: translate(-50%, -28px) scale(1.25); }
+            100% { opacity: 0; transform: translate(-50%, -70px) scale(0.95); }
+        }
+
+        /* World Cards & Level Nodes */
+        .world-card {
+            border-radius: 24px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .world-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .level-node {
+            border-radius: 20px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .level-node.unlocked {
+            background: linear-gradient(145deg, rgba(0, 102, 255, 0.45), rgba(139, 92, 246, 0.45));
+            border-color: var(--neon-cyan);
+        }
+
+        .level-node.unlocked:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.35);
+        }
+
+        .level-node.completed {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.35), rgba(2, 132, 199, 0.45));
+            border-color: var(--gold);
+        }
+
+        .level-node.locked {
+            background: rgba(15, 23, 42, 0.65);
+            border-color: rgba(148, 163, 184, 0.2);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Quiz Interactive Elements */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 16px 20px;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: left;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(0, 240, 255, 0.16);
+            border-color: var(--neon-cyan);
+            transform: translateX(4px);
+        }
+
+        .option-btn.selected {
+            background: rgba(0, 102, 255, 0.45);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+        }
+
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.38) !important;
+            border-color: #34d399 !important;
+        }
+
+        .option-btn.wrong {
+            background: rgba(244, 63, 94, 0.38) !important;
+            border-color: #fb7185 !important;
+        }
+
+        /* Drag & Drop / Tap-to-Place Chips */
+        .dnd-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 68px;
+            padding: 12px 18px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #38bdf8, #0284c7);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 5px 0 #0369a1;
+            transition: transform 0.15s ease;
+        }
+        .dnd-chip:active { cursor: grabbing; transform: scale(0.95); }
+        .dnd-chip.selected-chip { outline: 3px solid var(--gold); transform: scale(1.08); }
+
+        .dnd-dropzone {
+            min-width: 96px;
+            min-height: 60px;
+            border: 3px dashed var(--neon-cyan);
+            border-radius: 18px;
+            background: rgba(0, 240, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .dnd-dropzone.drag-over {
+            background: rgba(251, 191, 36, 0.25);
+            border-color: var(--gold);
+            transform: scale(1.06);
+        }
+
+        /* Matching Cards */
+        .match-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.24);
+            border-radius: 14px;
+            padding: 12px 14px;
+            cursor: pointer;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .match-item.active-match {
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.25);
+            transform: scale(1.03);
+        }
+        .match-item.matched-done {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.3);
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        /* Star Rating Animation */
+        .star-big {
+            font-size: 3.4rem;
+            color: rgba(255, 255, 255, 0.18);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-big.earned {
+            color: var(--gold);
+            text-shadow: 0 0 28px rgba(251, 191, 36, 0.85);
+            transform: scale(1.15);
+        }
+
+        /* Avatar Picker */
+        .avatar-option {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .avatar-option:hover { transform: scale(1.08); background: rgba(255, 255, 255, 0.18); }
+        .avatar-option.active-avatar {
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.22);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+        }
+
+        /* Toast Container */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 340px;
+        }
+
+        .custom-toast {
+            background: rgba(15, 23, 42, 0.95);
+            border-left: 5px solid var(--neon-cyan);
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-weight: 700;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Teacher Table Styling */
+        .table-dark-glass {
+            --bs-table-bg: transparent;
+            --bs-table-color: #f8fafc;
+            --bs-table-border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Custom Form Inputs */
+        .form-control-futuristic, .form-select-futuristic {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1.5px solid rgba(0, 240, 255, 0.35);
+            color: #fff;
+            border-radius: 14px;
+            padding: 10px 14px;
+        }
+        .form-control-futuristic:focus, .form-select-futuristic:focus {
+            background: rgba(15, 23, 42, 0.95);
+            border-color: var(--neon-cyan);
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 240, 255, 0.2);
+        }
+        .form-select-futuristic option {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 576px) {
+            .btn-game { padding: 10px 16px; font-size: 0.95rem; }
+            .floating-digit-chip { width: 44px; height: 44px; font-size: 1.4rem; }
+            #ar-stage-container { height: 55vh; min-height: 340px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Cosmic & Floating Numbers Background -->
+    <canvas id="bg-particles-canvas"></canvas>
+
+    <!-- Custom Toast Notification Area -->
+    <div id="toast-container"></div>
+
+    <div id="app-wrapper">
+        <!-- GLOBAL TOP NAVBAR (Visible on all screens except Splash) -->
+        <nav id="top-navbar">
+            <div class="container-xl d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2" style="cursor: pointer;" onclick="UIManager.showScreen('screen-home')">
+                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width:40px;height:40px;background:linear-gradient(135deg,#00f0ff,#0066ff,#8b5cf6);">
+                        <i class="fa-solid fa-cubes text-white fs-5"></i>
+                    </div>
+                    <div class="lh-1">
+                        <div class="font-game fw-bold text-white" style="font-size:1.05rem;">AR NUMERASI</div>
+                        <small class="text-warning fw-bold" style="letter-spacing:1.5px;font-size:0.72rem;">GYMSTAR ⭐</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="stat-pill text-warning" title="Total Bintang">
+                        <i class="fa-solid fa-star"></i> <span id="nav-stars">0</span>
+                    </span>
+                    <span class="stat-pill text-info" title="Level & XP">
+                        <i class="fa-solid fa-bolt"></i> Lv.<span id="nav-level">1</span>
+                    </span>
+                    <button class="btn btn-sm btn-glass rounded-pill px-3" onclick="AudioEngine.toggleMusic()" id="nav-music-btn" title="Musik Latar">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </button>
+                    <button class="btn btn-sm btn-glass rounded-pill px-3" onclick="UIManager.showScreen('screen-gymstar')" title="Pusat GYMSTAR">
+                        <i class="fa-solid fa-rocket text-warning"></i> <span class="d-none d-md-inline">GYMSTAR</span>
+                    </button>
+                    <button class="btn btn-sm btn-glass rounded-pill px-3" onclick="TeacherManager.openPinModal()" title="Mode Guru">
+                        <i class="fa-solid fa-chalkboard-user text-info"></i> <span class="d-none d-md-inline">Guru</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             1. SPLASH SCREEN (HALAMAN PEMBUKA)
+        ========================================================== -->
+        <section id="screen-splash" class="app-screen active justify-content-center align-items-center position-relative overflow-hidden py-5 px-3">
+            <!-- Floating 3D-style Number Chips 0-9 -->
+            <div class="floating-digit-chip" style="top:8%;left:8%;background:linear-gradient(135deg,#f43f5e,#fb7185);animation-delay:0s;">0</div>
+            <div class="floating-digit-chip" style="top:14%;right:10%;background:linear-gradient(135deg,#0ea5e9,#38bdf8);animation-delay:0.8s;">1</div>
+            <div class="floating-digit-chip" style="top:34%;left:4%;background:linear-gradient(135deg,#f59e0b,#fbbf24);animation-delay:1.5s;">2</div>
+            <div class="floating-digit-chip" style="top:40%;right:5%;background:linear-gradient(135deg,#8b5cf6,#c084fc);animation-delay:2.1s;">3</div>
+            <div class="floating-digit-chip" style="bottom:24%;left:9%;background:linear-gradient(135deg,#10b981,#34d399);animation-delay:0.4s;">4</div>
+            <div class="floating-digit-chip" style="bottom:20%;right:11%;background:linear-gradient(135deg,#ec4899,#f472b6);animation-delay:1.2s;">5</div>
+            <div class="floating-digit-chip d-none d-md-flex" style="top:22%;left:22%;background:linear-gradient(135deg,#06b6d4,#67e8f9);animation-delay:2.6s;">6</div>
+            <div class="floating-digit-chip d-none d-md-flex" style="bottom:10%;left:26%;background:linear-gradient(135deg,#eab308,#fde047);color:#2b1300;animation-delay:1.9s;">7</div>
+            <div class="floating-digit-chip d-none d-md-flex" style="top:20%;right:24%;background:linear-gradient(135deg,#6366f1,#818cf8);animation-delay:0.6s;">8</div>
+            <div class="floating-digit-chip d-none d-md-flex" style="bottom:11%;right:26%;background:linear-gradient(135deg,#14b8a6,#5eead4);color:#042f2e;animation-delay:2.9s;">9</div>
+
+            <div class="container text-center position-relative" style="max-width:720px;z-index:3;">
+                <!-- Top Music Toggle on Splash -->
+                <div class="d-flex justify-content-end mb-3">
+                    <button class="btn-game btn-glass btn-sm py-2 px-3" onclick="AudioEngine.toggleMusic()" id="splash-music-btn">
+                        <i class="fa-solid fa-music"></i> <span>Musik: OFF</span>
+                    </button>
+                </div>
+
+                <!-- Futuristic Logo -->
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="splash-logo-ring">
+                        <div class="text-center">
+                            <i class="fa-solid fa-vr-cardboard text-white" style="font-size:3.2rem;"></i>
+                            <div class="font-game fw-bold text-warning" style="font-size:1.1rem;margin-top:-4px;">123+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="splash-title mb-2">AR NUMERASI CERDAS</h1>
+                <div class="mb-3">
+                    <span class="gymstar-badge"><i class="fa-solid fa-star me-1"></i> GYMSTAR <i class="fa-solid fa-star ms-1"></i></span>
+                </div>
+                <p class="fs-5 text-light opacity-90 mb-4 px-2">
+                    "Jelajahi Angka, Asah Logika, Raih Bintang!"
+                </p>
+
+                <!-- Quick Features Pills -->
+                <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+                    <span class="badge rounded-pill px-3 py-2 bg-primary bg-opacity-50 border border-info"><i class="fa-solid fa-camera me-1"></i> Tangkap Angka AR 3D</span>
+                    <span class="badge rounded-pill px-3 py-2 bg-purple bg-opacity-50 border border-light" style="background:rgba(139,92,246,0.4);"><i class="fa-solid fa-earth-americas me-1"></i> 6 Dunia • 60 Level</span>
+                    <span class="badge rounded-pill px-3 py-2 bg-warning bg-opacity-25 text-warning border border-warning"><i class="fa-solid fa-trophy me-1"></i> Misi Harian & XP</span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <button class="btn-game btn-gold fs-5 px-5 py-3" onclick="UIManager.startAdventure()">
+                        <i class="fa-solid fa-rocket"></i> MULAI PETUALANGAN
+                    </button>
+                    <button class="btn-game btn-glass fs-6 px-4 py-3" onclick="TeacherManager.openPinModal()">
+                        <i class="fa-solid fa-chalkboard-user text-info"></i> Mode Guru
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. HALAMAN UTAMA AR NUMERASI CERDAS
+        ========================================================== -->
+        <section id="screen-home" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <!-- Player Hero Banner -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-md-7 d-flex align-items-center gap-3">
+                            <div id="home-avatar" class="d-flex align-items-center justify-content-center rounded-4 border border-warning" style="width:76px;height:76px;font-size:2.6rem;background:linear-gradient(135deg,#1e1b4b,#4c1d95);cursor:pointer;" onclick="UIManager.openProfileModal()">🚀</div>
+                            <div>
+                                <div class="text-info fw-bold small text-uppercase">Selamat Datang, Penjelajah!</div>
+                                <h2 class="mb-1 d-flex align-items-center gap-2">
+                                    <span id="home-player-name">Bintang Cerdas</span>
+                                    <button class="btn btn-sm btn-glass rounded-circle" onclick="UIManager.openProfileModal()" title="Ubah Profil"><i class="fa-solid fa-pen fa-xs"></i></button>
+                                </h2>
+                                <div class="d-flex flex-wrap gap-2 mt-1">
+                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1"><i class="fa-solid fa-star me-1"></i><span id="home-stars">0</span> Bintang</span>
+                                    <span class="badge bg-info text-dark rounded-pill px-3 py-1"><i class="fa-solid fa-bolt me-1"></i><span id="home-xp">0</span> XP (Lv.<span id="home-level">1</span>)</span>
+                                    <span class="badge bg-success rounded-pill px-3 py-1"><i class="fa-solid fa-check-double me-1"></i><span id="home-solved">0</span> Soal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5 text-md-end">
+                            <button class="btn-game btn-gold w-100 w-md-auto" onclick="UIManager.continueAdventure()">
+                                <i class="fa-solid fa-play"></i> Lanjutkan Petualangan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Feature Cards Grid -->
+                <div class="row g-4 mb-4">
+                    <!-- 1. Tangkap Angka AR -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-color:rgba(0,240,255,0.5);">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="rounded-4 p-3" style="background:linear-gradient(135deg,#06b6d4,#0066ff);">
+                                        <i class="fa-solid fa-camera-retro fa-2x text-white"></i>
+                                    </div>
+                                    <span class="badge bg-info text-dark rounded-pill px-3 py-1">FITUR UNGGULAN AR</span>
+                                </div>
+                                <h3 class="mb-2">Tangkap Angka AR</h3>
+                                <p class="text-light opacity-75 mb-4">Aktifkan kamera atau mode simulasi 3D untuk menangkap angka melayang sesuai misi numerasi secara langsung!</p>
+                            </div>
+                            <button class="btn-game btn-cyan w-100" onclick="ARGameEngine.openScreen()">
+                                <i class="fa-solid fa-vr-cardboard"></i> Main Tangkap Angka AR
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Pilih Mode Permainan -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-color:rgba(139,92,246,0.55);">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="rounded-4 p-3" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">
+                                        <i class="fa-solid fa-gamepad fa-2x text-white"></i>
+                                    </div>
+                                    <span class="badge rounded-pill px-3 py-1" style="background:#8b5cf6;">3 MODE SERU</span>
+                                </div>
+                                <h3 class="mb-2">Pilih Mode Permainan</h3>
+                                <p class="text-light opacity-75 mb-4">Pilih <strong>Latihan Cerdas</strong> (santai), <strong>Tantangan Waktu</strong> (adu cepat), atau <strong>Petualangan Numerasi</strong>!</p>
+                            </div>
+                            <button class="btn-game btn-purple w-100" onclick="UIManager.showScreen('screen-modes')">
+                                <i class="fa-solid fa-sliders"></i> Pilih Mode Main
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. GYMSTAR Pusat Permainan -->
+                    <div class="col-lg-4 col-md-12">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-color:rgba(251,191,36,0.6);">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="rounded-4 p-3" style="background:linear-gradient(135deg,#f59e0b,#eab308);">
+                                        <i class="fa-solid fa-star fa-2x text-dark"></i>
+                                    </div>
+                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1">6 DUNIA • 60 LEVEL</span>
+                                </div>
+                                <h3 class="mb-2">Pusat GYMSTAR ⭐</h3>
+                                <p class="text-light opacity-75 mb-4">Jelajahi 6 Dunia Numerasi, selesaikan Misi Harian, kustomisasi Avatar, dan puncaki Papan Peringkat!</p>
+                            </div>
+                            <button class="btn-game btn-gold w-100" onclick="UIManager.showScreen('screen-gymstar')">
+                                <i class="fa-solid fa-rocket"></i> Masuk ke GYMSTAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access Strip (Daily Mission, Leaderboard, Teacher Mode) -->
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card glass-card-hover p-3 text-center" style="cursor:pointer;" onclick="UIManager.openGymstarTab('missions')">
+                            <i class="fa-solid fa-calendar-check fa-2x text-warning mb-2"></i>
+                            <div class="font-game fw-bold">Misi Harian</div>
+                            <small class="text-info">Hadiah Bintang!</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card glass-card-hover p-3 text-center" style="cursor:pointer;" onclick="UIManager.openGymstarTab('avatars')">
+                            <i class="fa-solid fa-user-astronaut fa-2x text-info mb-2"></i>
+                            <div class="font-game fw-bold">Gymstar Avatar</div>
+                            <small class="text-warning">Pilih Karakter</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card glass-card-hover p-3 text-center" style="cursor:pointer;" onclick="UIManager.openGymstarTab('leaderboard')">
+                            <i class="fa-solid fa-ranking-star fa-2x text-success mb-2"></i>
+                            <div class="font-game fw-bold">Papan Peringkat</div>
+                            <small class="text-light opacity-75">Top XP Siswa</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card glass-card-hover p-3 text-center" style="cursor:pointer;" onclick="TeacherManager.openPinModal()">
+                            <i class="fa-solid fa-chalkboard-user fa-2x text-danger mb-2"></i>
+                            <div class="font-game fw-bold">Mode Guru</div>
+                            <small class="text-light opacity-75">Laporan & Soal</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. FITUR UTAMA: TANGKAP ANGKA AR (CAMERA + 3D SIMULATION)
+        ========================================================== -->
+        <section id="screen-ar" class="app-screen py-3 px-3">
+            <div class="container-xl">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h3 class="mb-0"><i class="fa-solid fa-vr-cardboard text-info me-2"></i>Tangkap Angka AR</h3>
+                        <small class="text-light opacity-75">Ketuk kubus angka 3D yang sesuai dengan misi di layar!</small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="stat-pill text-warning"><i class="fa-solid fa-coins"></i> Skor: <span id="ar-score">0</span></span>
+                        <span class="stat-pill text-info"><i class="fa-solid fa-bullseye"></i> Tangkap: <span id="ar-caught">0</span></span>
+                    </div>
+                </div>
+
+                <!-- AR Stage (Live Video + Three.js 3D Canvas) -->
+                <div id="ar-stage-container" class="mb-3">
+                    <video id="ar-video-feed" autoplay playsinline muted></video>
+                    <canvas id="ar-three-canvas"></canvas>
+
+                    <!-- HUD Mission Banner -->
+                    <div class="ar-hud-overlay">
+                        <div class="ar-mission-banner d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <span class="badge bg-warning text-dark me-2">MISI AR</span>
+                                <span id="ar-mission-text" class="font-game fs-5 text-white">Tekan MULAI untuk memulai perburuan angka!</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span id="ar-mode-badge" class="badge bg-info text-dark">Simulasi 3D</span>
+                                <span class="badge bg-danger"><i class="fa-solid fa-clock me-1"></i><span id="ar-timer">60</span>d</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pause Overlay -->
+                    <div id="ar-pause-overlay" class="position-absolute inset-0 w-100 h-100 d-none align-items-center justify-content-center" style="z-index:8;background:rgba(11,7,36,0.78);backdrop-filter:blur(6px);">
+                        <div class="text-center p-4">
+                            <i class="fa-solid fa-pause-circle fa-4x text-warning mb-3"></i>
+                            <h2 class="mb-3">Permainan Dijeda</h2>
+                            <button class="btn-game btn-gold" onclick="ARGameEngine.togglePause()">
+                                <i class="fa-solid fa-play"></i> Lanjutkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AR Controls Row (Outside Canvas) -->
+                <div class="glass-card p-3">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button class="btn-game btn-emerald" id="btn-ar-start" onclick="ARGameEngine.startGame()">
+                            <i class="fa-solid fa-play"></i> Mulai
+                        </button>
+                        <button class="btn-game btn-gold" id="btn-ar-pause" onclick="ARGameEngine.togglePause()" disabled>
+                            <i class="fa-solid fa-pause"></i> Jeda
+                        </button>
+                        <button class="btn-game btn-purple" onclick="ARGameEngine.restartGame()">
+                            <i class="fa-solid fa-rotate-right"></i> Ulangi
+                        </button>
+                        <button class="btn-game btn-cyan" id="btn-ar-camera" onclick="ARGameEngine.toggleCamera()">
+                            <i class="fa-solid fa-camera"></i> Aktifkan Kamera AR
+                        </button>
+                        <button class="btn-game btn-pink" onclick="ARGameEngine.exitAR()">
+                            <i class="fa-solid fa-door-open"></i> Keluar
+                        </button>
+                    </div>
+                    <div class="text-center mt-2">
+                        <small class="text-light opacity-75">
+                            <i class="fa-solid fa-circle-info text-info me-1"></i>
+                            Setiap 3 angka yang berhasil ditangkap akan memicu <strong>Tantangan Numerasi Bonus (+150 Poin & XP)</strong>! Kamera hanya aktif setelah Anda memberi izin.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. PILIH MODE PERMAINAN
+        ========================================================== -->
+        <section id="screen-modes" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div>
+                        <h2 class="mb-1"><i class="fa-solid fa-gamepad text-warning me-2"></i>Pilih Mode Permainan</h2>
+                        <p class="text-light opacity-75 mb-0">Sesuaikan gaya belajarmu hari ini! Mode aktif saat ini: <strong id="current-mode-label" class="text-info">Petualangan Numerasi</strong></p>
+                    </div>
+                    <button class="btn-game btn-glass btn-sm" onclick="UIManager.showScreen('screen-home')">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+
+                <div class="row g-4">
+                    <!-- A. Mode Latihan Cerdas -->
+                    <div class="col-lg-4">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-top:5px solid #10b981;">
+                            <div>
+                                <div class="text-center mb-3">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:82px;height:82px;background:rgba(16,185,129,0.2);border:2px solid #10b981;">
+                                        <i class="fa-solid fa-brain fa-2x text-success"></i>
+                                    </div>
+                                    <h3 class="text-success">A. Mode Latihan Cerdas</h3>
+                                    <span class="badge bg-success bg-opacity-25 text-success border border-success">Santai & Mendalam</span>
+                                </div>
+                                <ul class="list-unstyled text-light opacity-90 d-flex flex-column gap-2 mb-4">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Tanpa batas waktu pengerjaan</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Belajar dengan tenang tanpa tekanan</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Pembahasan lengkap di setiap soal</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Bisa mengulang soal kapan saja</li>
+                                </ul>
+                            </div>
+                            <button class="btn-game btn-emerald w-100" onclick="UIManager.selectGameMode('practice')">
+                                <i class="fa-solid fa-book-open"></i> Pilih Latihan Cerdas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- B. Mode Tantangan Waktu -->
+                    <div class="col-lg-4">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-top:5px solid #f43f8e;">
+                            <div>
+                                <div class="text-center mb-3">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:82px;height:82px;background:rgba(244,63,94,0.2);border:2px solid #f43f8e;">
+                                        <i class="fa-solid fa-stopwatch fa-2x text-danger"></i>
+                                    </div>
+                                    <h3 class="text-danger">B. Mode Tantangan Waktu</h3>
+                                    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger">Cepat & Tepat</span>
+                                </div>
+                                <ul class="list-unstyled text-light opacity-90 d-flex flex-column gap-2 mb-4">
+                                    <li><i class="fa-solid fa-bolt text-warning me-2"></i>Waktu menjawab dibatasi (<span id="mode-timer-preview">20</span> detik/soal)</li>
+                                    <li><i class="fa-solid fa-bolt text-warning me-2"></i>Bonus poin ekstra untuk jawaban cepat</li>
+                                    <li><i class="fa-solid fa-bolt text-warning me-2"></i>Indikator bar waktu real-time</li>
+                                    <li><i class="fa-solid fa-bolt text-warning me-2"></i>Tantangan semakin seru tiap level</li>
+                                </ul>
+                            </div>
+                            <button class="btn-game btn-pink w-100" onclick="UIManager.selectGameMode('timed')">
+                                <i class="fa-solid fa-fire"></i> Pilih Tantangan Waktu
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- C. Mode Petualangan Numerasi -->
+                    <div class="col-lg-4">
+                        <div class="glass-card glass-card-hover p-4 h-100 d-flex flex-column justify-content-between" style="border-top:5px solid #fbbf24;">
+                            <div>
+                                <div class="text-center mb-3">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:82px;height:82px;background:rgba(251,191,36,0.2);border:2px solid #fbbf24;">
+                                        <i class="fa-solid fa-map-location-dot fa-2x text-warning"></i>
+                                    </div>
+                                    <h3 class="text-warning">C. Mode Petualangan</h3>
+                                    <span class="badge bg-warning bg-opacity-25 text-warning border border-warning">Jelajah 6 Dunia</span>
+                                </div>
+                                <ul class="list-unstyled text-light opacity-90 d-flex flex-column gap-2 mb-4">
+                                    <li><i class="fa-solid fa-star text-warning me-2"></i>Jelajahi 6 dunia numerasi unik</li>
+                                    <li><i class="fa-solid fa-star text-warning me-2"></i>Selesaikan misi untuk buka level baru</li>
+                                    <li><i class="fa-solid fa-star text-warning me-2"></i>Karakter avatar, lencana & kejutan XP</li>
+                                    <li><i class="fa-solid fa-star text-warning me-2"></i>Sistem 3 bintang di setiap level</li>
+                                </ul>
+                            </div>
+                            <button class="btn-game btn-gold w-100" onclick="UIManager.selectGameMode('adventure')">
+                                <i class="fa-solid fa-rocket"></i> Pilih Petualangan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. GYMSTAR – PUSAT PERMAINAN
+        ========================================================== -->
+        <section id="screen-gymstar" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <!-- GYMSTAR Dashboard Header -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-lg-5 d-flex align-items-center gap-3">
+                            <div id="gym-avatar" class="d-flex align-items-center justify-content-center rounded-4 border border-2 border-warning" style="width:80px;height:80px;font-size:2.8rem;background:linear-gradient(135deg,#0284c7,#7c3aed);">🚀</div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center gap-2">
+                                    <h3 class="mb-0" id="gym-name">Bintang Cerdas</h3>
+                                    <span class="badge bg-warning text-dark">Lv.<span id="gym-level">1</span></span>
+                                </div>
+                                <div class="small text-info mb-1">Mode: <strong id="gym-mode-badge">Petualangan Numerasi</strong></div>
+                                <div class="progress bg-dark" style="height:10px;border-radius:10px;">
+                                    <div id="gym-xp-bar" class="progress-bar bg-info" style="width:20%;"></div>
+                                </div>
+                                <small class="text-light opacity-75"><span id="gym-xp-text">0 / 500 XP</span> menuju level berikutnya</small>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="row g-2 text-center">
+                                <div class="col-4">
+                                    <div class="p-2 rounded-4 bg-white bg-opacity-10">
+                                        <div class="text-warning fw-bold fs-5"><i class="fa-solid fa-star"></i> <span id="gym-stars">0</span></div>
+                                        <small class="opacity-75">Bintang</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 rounded-4 bg-white bg-opacity-10">
+                                        <div class="text-info fw-bold fs-5"><span id="gym-solved">0</span></div>
+                                        <small class="opacity-75">Soal Selesai</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 rounded-4 bg-white bg-opacity-10">
+                                        <div class="text-success fw-bold fs-5"><span id="gym-progress-pct">0%</span></div>
+                                        <small class="opacity-75">Kemajuan</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 d-flex flex-column gap-2">
+                            <button class="btn-game btn-gold w-100 py-2" onclick="UIManager.continueAdventure()">
+                                <i class="fa-solid fa-play"></i> Lanjutkan Permainan
+                            </button>
+                            <button class="btn-game btn-glass w-100 py-2 btn-sm" onclick="UIManager.showScreen('screen-modes')">
+                                <i class="fa-solid fa-repeat"></i> Ganti Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GYMSTAR Navigation Tabs -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button class="btn-game btn-cyan py-2 px-3 gym-tab-btn" data-tab="worlds" onclick="UIManager.switchGymstarTab('worlds')">
+                        <i class="fa-solid fa-earth-americas"></i> Peta 6 Dunia
+                    </button>
+                    <button class="btn-game btn-glass py-2 px-3 gym-tab-btn" data-tab="missions" onclick="UIManager.switchGymstarTab('missions')">
+                        <i class="fa-solid fa-calendar-check text-warning"></i> Misi Harian
+                    </button>
+                    <button class="btn-game btn-glass py-2 px-3 gym-tab-btn" data-tab="avatars" onclick="UIManager.switchGymstarTab('avatars')">
+                        <i class="fa-solid fa-user-astronaut text-info"></i> Gymstar Avatar
+                    </button>
+                    <button class="btn-game btn-glass py-2 px-3 gym-tab-btn" data-tab="badges" onclick="UIManager.switchGymstarTab('badges')">
+                        <i class="fa-solid fa-medal text-warning"></i> Penghargaan
+                    </button>
+                    <button class="btn-game btn-glass py-2 px-3 gym-tab-btn" data-tab="leaderboard" onclick="UIManager.switchGymstarTab('leaderboard')">
+                        <i class="fa-solid fa-trophy text-success"></i> Papan Peringkat
+                    </button>
+                </div>
+
+                <!-- TAB 1: PETA 6 DUNIA NUMERASI -->
+                <div id="gym-tab-worlds" class="gym-tab-pane">
+                    <div class="row g-4" id="worlds-grid">
+                        <!-- Dynamically rendered 6 worlds -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: MISI HARIAN (DAILY MISSION) -->
+                <div id="gym-tab-missions" class="gym-tab-pane d-none">
+                    <div class="glass-card p-4">
+                        <h3 class="mb-3"><i class="fa-solid fa-fire text-warning me-2"></i>Misi Harian Numerasi</h3>
+                        <p class="text-light opacity-75">Selesaikan tantangan harian berikut untuk mengklaim hadiah Bintang & XP ekstra!</p>
+                        <div id="daily-missions-list" class="d-flex flex-column gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: GYMSTAR AVATAR -->
+                <div id="gym-tab-avatars" class="gym-tab-pane d-none">
+                    <div class="glass-card p-4">
+                        <h3 class="mb-2"><i class="fa-solid fa-user-astronaut text-info me-2"></i>Koleksi Gymstar Avatar</h3>
+                        <p class="text-light opacity-75 mb-4">Pilih karakter pendampingmu! Kumpulkan lebih banyak bintang untuk membuka avatar legendaris.</p>
+                        <div id="avatars-grid" class="d-flex flex-wrap gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: KOLEKSI PENGHARGAAN (BADGES) -->
+                <div id="gym-tab-badges" class="gym-tab-pane d-none">
+                    <div class="glass-card p-4">
+                        <h3 class="mb-3"><i class="fa-solid fa-medal text-warning me-2"></i>Koleksi Penghargaan & Lencana</h3>
+                        <div class="row g-3" id="badges-grid"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: PAPAN PERINGKAT (LEADERBOARD) -->
+                <div id="gym-tab-leaderboard" class="gym-tab-pane d-none">
+                    <div class="glass-card p-4">
+                        <h3 class="mb-3"><i class="fa-solid fa-ranking-star text-success me-2"></i>Papan Peringkat GYMSTAR</h3>
+                        <div class="table-responsive">
+                            <table class="table table-dark-glass align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Peringkat</th>
+                                        <th>Penjelajah</th>
+                                        <th>Level</th>
+                                        <th>Bintang</th>
+                                        <th>Total XP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboard-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. PILIH LEVEL (10 LEVEL PER DUNIA)
+        ========================================================== -->
+        <section id="screen-levels" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="level-world-icon" class="rounded-4 d-flex align-items-center justify-content-center" style="width:64px;height:64px;font-size:2rem;"></div>
+                        <div>
+                            <h2 id="level-world-title" class="mb-1">Dunia Penjumlahan</h2>
+                            <p id="level-world-desc" class="mb-0 text-light opacity-75">Selesaikan 10 soal di tiap level untuk membuka level berikutnya!</p>
+                        </div>
+                    </div>
+                    <button class="btn-game btn-glass" onclick="UIManager.showScreen('screen-gymstar')">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Peta
+                    </button>
+                </div>
+
+                <div class="row g-3" id="levels-grid">
+                    <!-- 10 levels rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. LAYAR PERMAINAN KUIS (10 SOAL PER LEVEL)
+        ========================================================== -->
+        <section id="screen-quiz" class="app-screen py-4 px-3">
+            <div class="container" style="max-width:860px;">
+                <!-- Quiz Top HUD -->
+                <div class="glass-card p-3 mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span id="quiz-world-badge" class="badge bg-primary px-3 py-2 rounded-pill">Dunia 1 • Level 1</span>
+                            <span id="quiz-mode-pill" class="badge bg-warning text-dark px-3 py-2 rounded-pill">Petualangan</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="fw-bold text-info">Soal <span id="quiz-q-num">1</span>/10</span>
+                            <span class="fw-bold text-warning"><i class="fa-solid fa-coins me-1"></i><span id="quiz-score">0</span></span>
+                            <button class="btn btn-sm btn-glass rounded-pill" onclick="QuizEngine.confirmExit()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar 1-10 -->
+                    <div class="progress bg-dark" style="height:10px;border-radius:10px;">
+                        <div id="quiz-progress-bar" class="progress-bar bg-info progress-bar-striped progress-bar-animated" style="width:10%;"></div>
+                    </div>
+
+                    <!-- Timer Bar (Only visible in Timed Challenge Mode) -->
+                    <div id="quiz-timer-wrap" class="mt-2 d-none">
+                        <div class="d-flex justify-content-between small fw-bold text-danger mb-1">
+                            <span><i class="fa-solid fa-stopwatch me-1"></i>Sisa Waktu</span>
+                            <span id="quiz-timer-text">20 detik</span>
+                        </div>
+                        <div class="progress bg-dark" style="height:8px;border-radius:10px;">
+                            <div id="quiz-timer-bar" class="progress-bar bg-danger" style="width:100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="glass-card p-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span id="quiz-type-badge" class="badge bg-info bg-opacity-25 text-info border border-info rounded-pill px-3 py-1">Pilihan Ganda</span>
+                        <span id="quiz-streak-badge" class="badge bg-warning text-dark rounded-pill px-3 py-1 d-none"><i class="fa-solid fa-fire me-1"></i>Beruntun x2</span>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h3 id="quiz-question-text" class="mb-4 lh-base">Memuat pertanyaan...</h3>
+
+                    <!-- Dynamic Interactive Answer Area -->
+                    <div id="quiz-answer-area" class="mb-4"></div>
+
+                    <!-- Feedback & Explanation Box -->
+                    <div id="quiz-feedback-box" class="p-3 rounded-4 mb-3 d-none">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i id="quiz-feedback-icon" class="fa-solid fa-circle-check fa-lg"></i>
+                            <strong id="quiz-feedback-title" class="fs-5">Hebat! Jawaban Benar!</strong>
+                        </div>
+                        <p id="quiz-feedback-explanation" class="mb-0 opacity-90"></p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <button id="btn-quiz-retry-q" class="btn-game btn-glass d-none" onclick="QuizEngine.retryCurrentQuestion()">
+                            <i class="fa-solid fa-rotate-left"></i> Coba Ulang Soal
+                        </button>
+                        <div class="ms-auto d-flex gap-2">
+                            <button id="btn-quiz-check" class="btn-game btn-gold" onclick="QuizEngine.checkAnswer()">
+                                <i class="fa-solid fa-check"></i> Periksa Jawaban
+                            </button>
+                            <button id="btn-quiz-next" class="btn-game btn-cyan d-none" onclick="QuizEngine.nextQuestion()">
+                                Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. HALAMAN HASIL & PENGHARGAAN
+        ========================================================== -->
+        <section id="screen-result" class="app-screen py-5 px-3 justify-content-center align-items-center">
+            <div class="container" style="max-width:640px;">
+                <div class="glass-card p-4 p-md-5 text-center position-relative overflow-hidden">
+                    <div id="result-badge-top" class="badge bg-warning text-dark rounded-pill px-4 py-2 mb-3 fs-6">LEVEL SELESAI!</div>
+                    <h2 id="result-title" class="mb-3">Luar Biasa, Penjelajah!</h2>
+
+                    <!-- 3 Stars Visual -->
+                    <div class="d-flex justify-content-center gap-3 my-4">
+                        <i id="res-star-1" class="fa-solid fa-star star-big"></i>
+                        <i id="res-star-2" class="fa-solid fa-star star-big" style="margin-top:-14px;"></i>
+                        <i id="res-star-3" class="fa-solid fa-star star-big"></i>
+                    </div>
+
+                    <p id="result-subtitle" class="text-light opacity-75 mb-4">Kamu berhasil membuka level berikutnya!</p>
+
+                    <!-- Score Breakdown Grid -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10">
+                                <div class="text-warning fw-bold fs-4" id="res-score">0</div>
+                                <small class="opacity-75">Total Skor</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10">
+                                <div class="text-success fw-bold fs-4" id="res-correct">0/10</div>
+                                <small class="opacity-75">Benar</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10">
+                                <div class="text-info fw-bold fs-4">+<span id="res-xp">0</span></div>
+                                <small class="opacity-75">XP Didapat</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10">
+                                <div class="text-light fw-bold fs-4" id="res-pct">0%</div>
+                                <small class="opacity-75">Akurasi</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <button id="btn-res-next" class="btn-game btn-gold" onclick="QuizEngine.playNextLevel()">
+                            <i class="fa-solid fa-forward"></i> Level Berikutnya
+                        </button>
+                        <button class="btn-game btn-purple" onclick="QuizEngine.replayLevel()">
+                            <i class="fa-solid fa-rotate-right"></i> Ulangi Level
+                        </button>
+                        <button class="btn-game btn-glass" onclick="UIManager.showScreen('screen-gymstar')">
+                            <i class="fa-solid fa-map"></i> Peta GYMSTAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             9. MODE GURU (TEACHER DASHBOARD)
+        ========================================================== -->
+        <section id="screen-teacher" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h2 class="mb-1"><i class="fa-solid fa-chalkboard-user text-info me-2"></i>Dashboard Mode Guru</h2>
+                        <p class="text-light opacity-75 mb-0">Pantau progres siswa, kelola bank soal, atur tingkat kesulitan, dan ekspor laporan.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-game btn-emerald py-2" onclick="TeacherManager.exportCSV()">
+                            <i class="fa-solid fa-file-csv"></i> Unduh Laporan CSV
+                        </button>
+                        <button class="btn-game btn-glass py-2" onclick="UIManager.showScreen('screen-home')">
+                            <i class="fa-solid fa-right-from-bracket"></i> Keluar Mode Guru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card p-3 text-center">
+                            <div class="text-info fs-3 fw-bold" id="t-total-students">0</div>
+                            <small class="opacity-75">Total Siswa</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card p-3 text-center">
+                            <div class="text-warning fs-3 fw-bold" id="t-avg-score">0%</div>
+                            <small class="opacity-75">Rata-rata Nilai</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card p-3 text-center">
+                            <div class="text-success fs-3 fw-bold" id="t-total-correct">0</div>
+                            <small class="opacity-75">Total Jawaban Benar</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card p-3 text-center">
+                            <div class="text-danger fs-3 fw-bold" id="t-total-wrong">0</div>
+                            <small class="opacity-75">Total Jawaban Salah</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Tabs -->
+                <div class="row g-4">
+                    <!-- Left: Daftar Siswa & Progres -->
+                    <div class="col-lg-7">
+                        <div class="glass-card p-4 mb-4">
+                            <h4 class="mb-3"><i class="fa-solid fa-users text-info me-2"></i>Daftar & Progres Siswa</h4>
+                            <div class="table-responsive">
+                                <table class="table table-dark-glass align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Siswa</th>
+                                            <th>Lv / XP</th>
+                                            <th>Bintang</th>
+                                            <th>Benar / Salah</th>
+                                            <th>Rata-rata</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="teacher-students-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Kelola Bank Soal Kustom -->
+                        <div class="glass-card p-4">
+                            <h4 class="mb-3"><i class="fa-solid fa-database text-warning me-2"></i>Tambah & Kelola Bank Soal</h4>
+                            <form id="teacher-add-q-form" onsubmit="TeacherManager.addCustomQuestion(event)" class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small">Pilih Dunia</label>
+                                    <select id="tq-world" class="form-select form-select-futuristic" required>
+                                        <option value="0">1. Dunia Penjumlahan</option>
+                                        <option value="1">2. Dunia Pengurangan</option>
+                                        <option value="2">3. Dunia Perkalian</option>
+                                        <option value="3">4. Dunia Pembagian</option>
+                                        <option value="4">5. Dunia Pecahan & Desimal</option>
+                                        <option value="5">6. Dunia Logika & Numerasi</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small">Jawaban Benar</label>
+                                    <input type="text" id="tq-answer" class="form-control form-control-futuristic" placeholder="Contoh: 24" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small">Pertanyaan</label>
+                                    <input type="text" id="tq-question" class="form-control form-control-futuristic" placeholder="Contoh: Berapakah hasil dari 15 + 9?" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small">Pilihan Lain (pisahkan koma)</label>
+                                    <input type="text" id="tq-distractors" class="form-control form-control-futuristic" placeholder="Contoh: 22, 23, 25" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small">Pembahasan Singkat</label>
+                                    <input type="text" id="tq-explanation" class="form-control form-control-futuristic" placeholder="Contoh: 15 ditambah 9 sama dengan 24." required>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn-game btn-cyan w-100 py-2">
+                                        <i class="fa-solid fa-plus-circle"></i> Tambahkan ke Bank Soal
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="teacher-custom-q-list" class="d-flex flex-column gap-2" style="max-height:220px;overflow-y:auto;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Pengaturan & Integrasi Google Sheets -->
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4 mb-4">
+                            <h4 class="mb-3"><i class="fa-solid fa-sliders text-warning me-2"></i>Pengaturan Permainan</h4>
+                            <div class="mb-3">
+                                <label class="form-label small">Tingkat Kesulitan Soal Global</label>
+                                <select id="t-setting-diff" class="form-select form-select-futuristic">
+                                    <option value="easy">Mudah (Angka Kecil)</option>
+                                    <option value="normal" selected>Sedang (Standar Kurikulum)</option>
+                                    <option value="hard">Sulit (Tantangan HOTS)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Batas Waktu Mode Tantangan (detik/soal)</label>
+                                <input type="number" id="t-setting-timer" class="form-control form-control-futuristic" min="10" max="60" value="20">
+                            </div>
+                            <button class="btn-game btn-gold w-100 py-2" onclick="TeacherManager.saveSettings()">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+                            </button>
+                        </div>
+
+                        <!-- Google Sheets & Apps Script Integration -->
+                        <div class="glass-card p-4">
+                            <h4 class="mb-2"><i class="fa-solid fa-table text-success me-2"></i>Sinkronisasi Google Sheets</h4>
+                            <p class="small text-light opacity-75">Simpan hasil belajar siswa secara otomatis ke Google Sheets menggunakan Google Apps Script Web App URL.</p>
+                            <div class="mb-3">
+                                <label class="form-label small">URL Google Apps Script Web App</label>
+                                <input type="url" id="t-sheets-url" class="form-control form-control-futuristic" placeholder="https://script.google.com/macros/s/.../exec">
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn-game btn-emerald flex-grow-1 py-2" onclick="TeacherManager.saveSheetsUrl()">
+                                    <i class="fa-solid fa-link"></i> Simpan URL
+                                </button>
+                                <button class="btn-game btn-glass py-2" onclick="TeacherManager.openAppsScriptModal()">
+                                    <i class="fa-solid fa-code"></i> Kode Script
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         CUSTOM MODALS (NO ALERT / CONFIRM!)
+    ========================================================== -->
+
+    <!-- Modal 1: Teacher PIN Access -->
+    <div class="modal fade" id="teacherPinModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-info">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game"><i class="fa-solid fa-lock text-info me-2"></i>Akses Mode Guru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small opacity-75 mb-2">Masukkan PIN Guru untuk membuka dashboard analitik dan bank soal. (PIN Default: <strong class="text-warning">1234</strong>)</p>
+                    <input type="password" id="teacher-pin-input" class="form-control form-control-futuristic text-center fs-4" maxlength="6" placeholder="••••">
+                    <div id="teacher-pin-error" class="text-danger small mt-2 d-none">PIN salah! Gunakan 1234.</div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-game btn-glass py-2" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn-game btn-cyan py-2" onclick="TeacherManager.verifyPin()">Masuk Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: AR Bonus Numeration Challenge -->
+    <div class="modal fade" id="arChallengeModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-warning">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game text-warning"><i class="fa-solid fa-bolt me-2"></i>Tantangan Numerasi AR Bonus!</h5>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="small text-info mb-2">Kamu menangkap 3 angka AR! Jawab soal bonus ini untuk +150 poin & +50 XP:</p>
+                    <h3 id="ar-bonus-question" class="mb-4">5 + 7 = ?</h3>
+                    <div id="ar-bonus-options" class="d-grid gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Edit Player Profile -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-info">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game"><i class="fa-solid fa-user-astronaut text-warning me-2"></i>Profil Penjelajah</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label small">Nama Lengkap / Panggilan Siswa</label>
+                    <input type="text" id="profile-name-input" class="form-control form-control-futuristic mb-3" maxlength="24">
+                    <label class="form-label small">Pilih Avatar Cepat</label>
+                    <div id="profile-quick-avatars" class="d-flex flex-wrap gap-2"></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-game btn-gold py-2" onclick="UIManager.saveProfile()">Simpan Profil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Google Apps Script Code Guide -->
+    <div class="modal fade" id="appsScriptModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-success">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game"><i class="fa-solid fa-code text-success me-2"></i>Kode Google Apps Script (Google Sheets)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small opacity-75">Salin kode berikut ke <strong>Extensions &rarr; Apps Script</strong> di Google Sheets Anda, lalu klik <strong>Deploy &rarr; New Deployment &rarr; Web App (Anyone)</strong>:</p>
+                    <textarea id="apps-script-code" class="form-control form-control-futuristic font-monospace small" rows="10" readonly>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.playerName,
+    data.worldName,
+    "Level " + data.level,
+    data.mode,
+    data.score,
+    data.correct + "/10",
+    data.stars + " Bintang"
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-game btn-emerald py-2" onclick="TeacherManager.copyAppsScript()">
+                        <i class="fa-solid fa-copy"></i> Salin Kode
+                    </button>
+                    <button type="button" class="btn-game btn-glass py-2" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Confirm Exit Quiz -->
+    <div class="modal fade" id="exitQuizModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-danger">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>Keluar dari Level?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Progres soal di level yang sedang berjalan tidak akan disimpan jika kamu keluar sekarang.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-game btn-glass py-2" data-bs-dismiss="modal">Lanjut Main</button>
+                    <button type="button" class="btn-game btn-pink py-2" onclick="QuizEngine.forceExit()">Ya, Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         EXTERNAL LIBRARIES (Bootstrap 5, Three.js, Tone.js)
+    ========================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- =========================================================
+         MODULAR APPLICATION ENGINE
+    ========================================================== -->
+    <script>
+    /**
+     * ==========================================================
+     * 1. WORLD & GAME DATA CONFIGURATION
+     * ==========================================================
+     */
+    const WORLDS_CONFIG = [
+        {
+            id: 0,
+            name: "Dunia Penjumlahan",
+            short: "Penjumlahan",
+            icon: "fa-plus",
+            emoji: "➕",
+            gradient: "linear-gradient(135deg, #0066ff 0%, #00d2ff 100%)",
+            desc: "Kuasai penjumlahan cepat, soal cerita, dan pola penjumlahan!"
+        },
+        {
+            id: 1,
+            name: "Dunia Pengurangan",
+            short: "Pengurangan",
+            icon: "fa-minus",
+            emoji: "➖",
+            gradient: "linear-gradient(135deg, #7c3aed 0%, #c084fc 100%)",
+            desc: "Asah ketelitian selisih bilangan dan strategi pengurangan!"
+        },
+        {
+            id: 2,
+            name: "Dunia Perkalian",
+            short: "Perkalian",
+            icon: "fa-xmark",
+            emoji: "✖️",
+            gradient: "linear-gradient(135deg, #f59e0b 0%, #fb7185 100%)",
+            desc: "Taklukkan tabel perkalian, kelipatan, dan perkalian bertingkat!"
+        },
+        {
+            id: 3,
+            name: "Dunia Pembagian",
+            short: "Pembagian",
+            icon: "fa-divide",
+            emoji: "➗",
+            gradient: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
+            desc: "Bagi rata secara adil dan pecahkan misteri pembagian!"
+        },
+        {
+            id: 4,
+            name: "Dunia Pecahan & Desimal",
+            short: "Pecahan & Desimal",
+            icon: "fa-chart-pie",
+            emoji: "🍰",
+            gradient: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)",
+            desc: "Pahami pecahan senilai, desimal, dan perbandingan bagian!"
+        },
+        {
+            id: 5,
+            name: "Dunia Logika & Numerasi",
+            short: "Logika & Numerasi",
+            icon: "fa-brain",
+            emoji: "🧩",
+            gradient: "linear-gradient(135deg, #eab308 0%, #10b981 100%)",
+            desc: "Uji pola bilangan, deret logika, dan pemecahan masalah kritis!"
+        }
+    ];
+
+    const AVATARS_LIST = [
+        { emoji: "🚀", name: "Roket Bintang", reqStars: 0 },
+        { emoji: "🤖", name: "Robo-Math", reqStars: 0 },
+        { emoji: "🦊", name: "Rubah Cerdas", reqStars: 0 },
+        { emoji: "👩‍🚀", name: "Astronot Nova", reqStars: 3 },
+        { emoji: "🐉", name: "Naga Logika", reqStars: 6 },
+        { emoji: "🦄", name: "Unicorn Angka", reqStars: 10 },
+        { emoji: "👾", name: "Alien Pixel", reqStars: 15 },
+        { emoji: "👑", name: "Raja GYMSTAR", reqStars: 25 }
+    ];
+
+    const BADGES_LIST = [
+        { id: "first_step", title: "Langkah Pertama", desc: "Selesaikan 1 level permainan", icon: "fa-shoe-prints", color: "#38bdf8", check: s => s.totalSolved >= 10 },
+        { id: "ar_hunter", title: "Pemburu AR", desc: "Tangkap minimal 5 angka di AR", icon: "fa-vr-cardboard", color: "#00f0ff", check: s => s.arCaughtTotal >= 5 },
+        { id: "star_collector", title: "Kolektor Bintang", desc: "Kumpulkan 10 bintang", icon: "fa-star", color: "#fbbf24", check: s => s.totalStars >= 10 },
+        { id: "perfect_score", title: "Sempurna 100%", desc: "Raih 3 bintang pada satu level", icon: "fa-crown", color: "#f59e0b", check: s => s.perfectLevels >= 1 },
+        { id: "math_warrior", title: "Ksatria Numerasi", desc: "Selesaikan 50 soal numerasi", icon: "fa-shield-halved", color: "#a78bfa", check: s => s.totalSolved >= 50 },
+        { id: "xp_master", title: "Master XP", desc: "Capai Level Pemain 3", icon: "fa-bolt", color: "#34d399", check: s => s.playerLevel >= 3 }
+    ];
+
+    /**
+     * ==========================================================
+     * 2. AUDIO ENGINE (TONE.JS - SFX & BACKGROUND MUSIC)
+     * ==========================================================
+     */
+    const AudioEngine = {
+        musicOn: false,
+        bgmLoop: null,
+        synth: null,
+        bgmSynth: null,
+
+        init() {
+            try {
+                if (!this.synth && typeof Tone !== 'undefined') {
+                    this.synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.3 }
+                    }).toDestination();
+                    this.synth.volume.value = -8;
+
+                    this.bgmSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.6 }
+                    }).toDestination();
+                    this.bgmSynth.volume.value = -18;
+                }
+            } catch (e) { console.warn("Audio init skipped:", e); }
+        },
+
+        async toggleMusic() {
+            try {
+                await Tone.start();
+                this.init();
+                this.musicOn = !this.musicOn;
+
+                if (this.musicOn) {
+                    const notes = ["C4", "E4", "G4", "B4", "A4", "G4", "E4", "D4"];
+                    let idx = 0;
+                    if (this.bgmLoop) this.bgmLoop.dispose();
+                    this.bgmLoop = new Tone.Loop(time => {
+                        this.bgmSynth.triggerAttackRelease(notes[idx % notes.length], "8n", time);
+                        idx++;
+                    }, "4n").start(0);
+                    Tone.Transport.bpm.value = 110;
+                    Tone.Transport.start();
+                } else {
+                    Tone.Transport.stop();
+                }
+                this.updateButtons();
+            } catch (e) {
+                console.warn("Music toggle error:", e);
+            }
+        },
+
+        updateButtons() {
+            const splashBtn = document.getElementById("splash-music-btn");
+            const navBtn = document.getElementById("nav-music-btn");
+            if (splashBtn) {
+                splashBtn.innerHTML = this.musicOn
+                    ? '<i class="fa-solid fa-volume-high text-warning"></i> <span>Musik: ON</span>'
+                    : '<i class="fa-solid fa-music"></i> <span>Musik: OFF</span>';
+            }
+            if (navBtn) {
+                navBtn.innerHTML = this.musicOn
+                    ? '<i class="fa-solid fa-volume-high text-warning"></i>'
+                    : '<i class="fa-solid fa-volume-xmark"></i>';
+            }
+        },
+
+        playCorrect() {
+            try {
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    this.synth.triggerAttackRelease(["C5", "E5"], "16n", now);
+                    this.synth.triggerAttackRelease(["G5", "C6"], "8n", now + 0.1);
+                }
+            } catch (e) {}
+        },
+
+        playWrong() {
+            try {
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    this.synth.triggerAttackRelease("E3", "16n", now);
+                    this.synth.triggerAttackRelease("C3", "8n", now + 0.12);
+                }
+            } catch (e) {}
+        },
+
+        playClick() {
+            try {
+                this.init();
+                if (this.synth) this.synth.triggerAttackRelease("G5", "32n");
+            } catch (e) {}
+        },
+
+        playVictory() {
+            try {
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    ["C5", "E5", "G5", "C6"].forEach((n, i) => {
+                        this.synth.triggerAttackRelease(n, "8n", now + i * 0.12);
+                    });
+                }
+            } catch (e) {}
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 3. STORAGE MANAGER (LocalStorage + Google Sheets Sync)
+     * ==========================================================
+     */
+    const StorageManager = {
+        KEY: "AR_NUMERASI_GYMSTAR_V1",
+
+        defaultState() {
+            // Initialize progress for 6 worlds x 10 levels
+            // Level 1 of every world is unlocked initially so players can explore any world
+            const worldsProgress = {};
+            for (let w = 0; w < 6; w++) {
+                worldsProgress[w] = {};
+                for (let l = 1; l <= 10; l++) {
+                    worldsProgress[w][l] = {
+                        unlocked: l === 1,
+                        stars: 0,
+                        bestScore: 0,
+                        completed: false
+                    };
+                }
+            }
+
+            return {
+                playerName: "Bintang Cerdas",
+                avatar: "🚀",
+                xp: 0,
+                playerLevel: 1,
+                totalStars: 0,
+                totalSolved: 0,
+                totalCorrect: 0,
+                totalWrong: 0,
+                perfectLevels: 0,
+                arCaughtTotal: 0,
+                currentMode: "adventure", // 'practice' | 'timed' | 'adventure'
+                worldsProgress,
+                dailyMissions: {
+                    date: new Date().toDateString(),
+                    tasks: [
+                        { id: "m1", text: "Selesaikan 10 soal numerasi hari ini", target: 10, progress: 0, rewardStars: 2, rewardXp: 150, claimed: false },
+                        { id: "m2", text: "Tangkap 5 angka di mode Tangkap Angka AR", target: 5, progress: 0, rewardStars: 2, rewardXp: 150, claimed: false },
+                        { id: "m3", text: "Raih minimal 1 level dengan 2+ bintang", target: 1, progress: 0, rewardStars: 3, rewardXp: 200, claimed: false }
+                    ]
+                },
+                settings: {
+                    difficulty: "normal",
+                    timerSeconds: 20,
+                    sheetsUrl: ""
+                },
+                customQuestions: [],
+                // Sample peer students for Leaderboard & Teacher Analytics
+                otherStudents: [
+                    { name: "Alya Putri", avatar: "👩‍🚀", level: 4, stars: 26, xp: 1850, correct: 142, wrong: 18 },
+                    { name: "Rafi Pratama", avatar: "🤖", level: 3, stars: 19, xp: 1320, correct: 110, wrong: 20 },
+                    { name: "Nadia Zahra", avatar: "🦊", level: 3, stars: 15, xp: 1090, correct: 89, wrong: 11 },
+                    { name: "Dimas Anggara", avatar: "🐉", level: 2, stars: 9, xp: 640, correct: 54, wrong: 16 }
+                ]
+            };
+        },
+
+        state: null,
+
+        load() {
+            try {
+                const raw = localStorage.getItem(this.KEY);
+                if (raw) {
+                    this.state = JSON.parse(raw);
+                    // Reset daily missions if day changed
+                    if (!this.state.dailyMissions || this.state.dailyMissions.date !== new Date().toDateString()) {
+                        this.state.dailyMissions = this.defaultState().dailyMissions;
+                    }
+                } else {
+                    this.state = this.defaultState();
+                }
+            } catch (e) {
+                this.state = this.defaultState();
+            }
+            this.save();
+            return this.state;
+        },
+
+        save() {
+            try {
+                // Recalculate total stars and player level
+                let stars = 0;
+                for (let w = 0; w < 6; w++) {
+                    for (let l = 1; l <= 10; l++) {
+                        stars += this.state.worldsProgress[w][l].stars || 0;
+                    }
+                }
+                // Include claimed daily mission bonus stars
+                const bonusStars = this.state.bonusStars || 0;
+                this.state.totalStars = stars + bonusStars;
+                this.state.playerLevel = Math.floor(this.state.xp / 500) + 1;
+
+                localStorage.setItem(this.KEY, JSON.stringify(this.state));
+            } catch (e) {
+                console.warn("Storage save error:", e);
+            }
+        },
+
+        addXP(amount) {
+            const oldLv = this.state.playerLevel;
+            this.state.xp += amount;
+            this.save();
+            if (this.state.playerLevel > oldLv) {
+                UIManager.toast(`🎉 NAIK LEVEL! Kamu sekarang Level ${this.state.playerLevel}!`, "gold");
+            }
+        },
+
+        updateMissionProgress(missionId, inc) {
+            const task = this.state.dailyMissions.tasks.find(t => t.id === missionId);
+            if (task && !task.claimed) {
+                task.progress = Math.min(task.target, task.progress + inc);
+                this.save();
+            }
+        },
+
+        async syncToGoogleSheets(payload) {
+            // 1. Jika dijalankan langsung di Google Apps Script (file Index.html -> Code.gs)
+            if (typeof google !== "undefined" && google.script && google.script.run) {
+                try {
+                    google.script.run
+                        .withSuccessHandler(() => {
+                            UIManager.toast("☁️ Hasil belajar otomatis tersimpan ke Google Sheets!", "success");
+                        })
+                        .withFailureHandler((err) => {
+                            console.warn("Apps Script sync error:", err);
+                        })
+                        .simpanHasilBelajar(payload);
+                    return;
+                } catch (e) {
+                    console.warn("google.script.run error:", e);
+                }
+            }
+
+            // 2. Fallback jika dijalankan sebagai web mandiri menggunakan Web App URL
+            const url = this.state.settings.sheetsUrl;
+            if (!url) return;
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {
+                console.warn("Google Sheets sync skipped:", e);
+            }
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 4. QUESTION GENERATOR (10 QUESTIONS PER LEVEL, 8 TYPES)
+     * ==========================================================
+     */
+    const QuestionGenerator = {
+        rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        },
+
+        shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        },
+
+        makeDistractors(correct, count = 3, isDecimal = false) {
+            const set = new Set([String(correct)]);
+            let attempts = 0;
+            while (set.size < count + 1 && attempts < 40) {
+                attempts++;
+                let offset = this.rand(-8, 8);
+                if (offset === 0) offset = 2;
+                let val;
+                if (isDecimal) {
+                    val = Math.max(0.1, Number((Number(correct) + offset * 0.5).toFixed(1)));
+                } else {
+                    val = Math.max(0, Number(correct) + offset);
+                }
+                set.add(String(val));
+            }
+            return this.shuffle(Array.from(set));
+        },
+
+        generateLevelQuestions(worldId, level) {
+            const diff = StorageManager.state.settings.difficulty;
+            const diffMult = diff === "easy" ? 0.7 : diff === "hard" ? 1.4 : 1.0;
+            const scale = Math.max(1, Math.round(level * diffMult));
+
+            const questions = [];
+
+            // Inject Teacher Custom Questions for this world first (up to 3 per level)
+            const customForWorld = (StorageManager.state.customQuestions || []).filter(q => Number(q.worldId) === Number(worldId));
+            customForWorld.slice(0, 3).forEach(cq => {
+                questions.push({
+                    type: "mcq",
+                    typeLabel: "Soal Guru (Pilihan Ganda)",
+                    question: cq.question,
+                    options: this.shuffle([cq.answer, ...cq.distractors.slice(0, 3)]),
+                    answer: String(cq.answer),
+                    explanation: cq.explanation
+                });
+            });
+
+            // Diverse types rotation to ensure rich 10-question experience
+            const typeSequence = [
+                "mcq", "story", "truefalse", "input", "dnd",
+                "pattern", "matching", "mcq", "logic", "story"
+            ];
+
+            while (questions.length < 10) {
+                const idx = questions.length;
+                const qType = typeSequence[idx % typeSequence.length];
+                questions.push(this.buildQuestion(worldId, scale, qType, level));
+            }
+
+            return questions;
+        },
+
+        buildQuestion(worldId, scale, qType, level) {
+            // World 0: Addition | World 1: Subtraction | World 2: Multiplication
+            // World 3: Division | World 4: Fractions & Decimals | World 5: Logic & Numeracy
+            if (qType === "matching") return this.buildMatching(worldId, scale);
+            if (qType === "pattern") return this.buildPattern(worldId, scale);
+            if (qType === "logic") return this.buildLogic(worldId, scale);
+            if (qType === "truefalse") return this.buildTrueFalse(worldId, scale);
+            if (qType === "dnd") return this.buildDragDrop(worldId, scale);
+            if (qType === "story") return this.buildStory(worldId, scale);
+            if (qType === "input") return this.buildShortInput(worldId, scale);
+            return this.buildMCQ(worldId, scale);
+        },
+
+        getBaseOp(worldId, scale) {
+            const maxNum = 8 + scale * 6;
+            if (worldId === 0) {
+                const a = this.rand(2, maxNum), b = this.rand(2, maxNum);
+                return { expr: `${a} + ${b}`, ans: a + b, exp: `${a} ditambah ${b} sama dengan ${a + b}.` };
+            }
+            if (worldId === 1) {
+                const b = this.rand(2, maxNum), ans = this.rand(2, maxNum), a = b + ans;
+                return { expr: `${a} - ${b}`, ans, exp: `${a} dikurangi ${b} menghasilkan ${ans}.` };
+            }
+            if (worldId === 2) {
+                const a = this.rand(2, Math.min(12, 3 + scale)), b = this.rand(2, Math.min(12, 4 + scale));
+                return { expr: `${a} × ${b}`, ans: a * b, exp: `${a} dikali ${b} sama dengan ${a * b}.` };
+            }
+            if (worldId === 3) {
+                const b = this.rand(2, Math.min(12, 3 + scale)), ans = this.rand(2, Math.min(12, 4 + scale));
+                const a = b * ans;
+                return { expr: `${a} ÷ ${b}`, ans, exp: `${a} dibagi ${b} sama dengan ${ans}, karena ${b} × ${ans} = ${a}.` };
+            }
+            if (worldId === 4) {
+                const a = Number((this.rand(1, 5 + scale) * 0.5).toFixed(1));
+                const b = Number((this.rand(1, 4 + scale) * 0.5).toFixed(1));
+                const ans = Number((a + b).toFixed(1));
+                return { expr: `${a} + ${b}`, ans, isDec: true, exp: `Penjumlahan desimal ${a} + ${b} = ${ans}.` };
+            }
+            // World 5 Logic combo
+            const a = this.rand(2, 6 + scale), b = this.rand(2, 5), c = this.rand(1, 10);
+            const ans = a * b + c;
+            return { expr: `(${a} × ${b}) + ${c}`, ans, exp: `Kerjakan perkalian dulu: ${a} × ${b} = ${a * b}, lalu ditambah ${c} = ${ans}.` };
+        },
+
+        buildMCQ(worldId, scale) {
+            const op = this.getBaseOp(worldId, scale);
+            return {
+                type: "mcq",
+                typeLabel: "Pilihan Ganda",
+                question: `Berapakah hasil dari ${op.expr} ?`,
+                options: this.makeDistractors(op.ans, 3, !!op.isDec),
+                answer: String(op.ans),
+                explanation: op.exp
+            };
+        },
+
+        buildShortInput(worldId, scale) {
+            const op = this.getBaseOp(worldId, scale);
+            return {
+                type: "input",
+                typeLabel: "Isian Singkat",
+                question: `Ketikkan hasil yang tepat dari: ${op.expr} = ...`,
+                answer: String(op.ans),
+                explanation: op.exp
+            };
+        },
+
+        buildTrueFalse(worldId, scale) {
+            const op = this.getBaseOp(worldId, scale);
+            const isTrue = Math.random() > 0.5;
+            const shownAns = isTrue ? op.ans : (op.isDec ? Number((op.ans + 1.5).toFixed(1)) : op.ans + this.rand(1, 5));
+            return {
+                type: "truefalse",
+                typeLabel: "Benar atau Salah",
+                question: `Apakah pernyataan matematika berikut BENAR atau SALAH?\n\n${op.expr} = ${shownAns}`,
+                options: ["Benar", "Salah"],
+                answer: isTrue ? "Benar" : "Salah",
+                explanation: isTrue ? `Benar! ${op.exp}` : `Salah! Seharusnya ${op.expr} = ${op.ans}. ${op.exp}`
+            };
+        },
+
+        buildDragDrop(worldId, scale) {
+            const op = this.getBaseOp(worldId, scale);
+            return {
+                type: "dnd",
+                typeLabel: "Drag & Drop / Ketuk Pasang",
+                question: `Seret atau ketuk angka yang tepat ke kotak kosong:`,
+                equationPrefix: `${op.expr} = `,
+                chips: this.makeDistractors(op.ans, 3, !!op.isDec),
+                answer: String(op.ans),
+                explanation: op.exp
+            };
+        },
+
+        buildStory(worldId, scale) {
+            const names = ["Budi", "Siti", "Raka", "Lina", "Dina", "Edo"];
+            const name = names[this.rand(0, names.length - 1)];
+            if (worldId === 0) {
+                const a = this.rand(5, 10 + scale * 4), b = this.rand(4, 10 + scale * 3);
+                return {
+                    type: "mcq", typeLabel: "Soal Cerita Kontekstual",
+                    question: `${name} mengumpulkan ${a} bintang emas di pagi hari dan ${b} bintang lagi di sore hari. Berapa total bintang ${name}?`,
+                    options: this.makeDistractors(a + b), answer: String(a + b),
+                    explanation: `Total bintang adalah ${a} + ${b} = ${a + b} bintang.`
+                };
+            }
+            if (worldId === 1) {
+                const b = this.rand(3, 8 + scale * 2), ans = this.rand(4, 10 + scale * 2), a = b + ans;
+                return {
+                    type: "mcq", typeLabel: "Soal Cerita Kontekstual",
+                    question: `Sebuah roket membawa ${a} kristal energi. Sebanyak ${b} kristal digunakan saat mendarat. Berapa kristal yang tersisa?`,
+                    options: this.makeDistractors(ans), answer: String(ans),
+                    explanation: `Sisa kristal = ${a} - ${b} = ${ans} kristal.`
+                };
+            }
+            if (worldId === 2) {
+                const a = this.rand(2, 5 + Math.min(scale, 6)), b = this.rand(3, 8);
+                return {
+                    type: "mcq", typeLabel: "Soal Cerita Kontekstual",
+                    question: `Di stasiun GYMSTAR ada ${a} kotak meteor. Setiap kotak berisi ${b} batu bintang. Berapa jumlah seluruh batu bintang?`,
+                    options: this.makeDistractors(a * b), answer: String(a * b),
+                    explanation: `Jumlah batu = ${a} kotak × ${b} batu = ${a * b} batu bintang.`
+                };
+            }
+            if (worldId === 3) {
+                const b = this.rand(2, 6), ans = this.rand(3, 9), a = b * ans;
+                return {
+                    type: "mcq", typeLabel: "Soal Cerita Kontekstual",
+                    question: `${name} memiliki ${a} kelereng galaksi dan ingin membaginya rata kepada ${b} temannya. Berapa kelereng yang diterima setiap teman?`,
+                    options: this.makeDistractors(ans), answer: String(ans),
+                    explanation: `${a} dibagi ${b} teman = ${ans} kelereng per teman.`
+                };
+            }
+            if (worldId === 4) {
+                const parts = this.rand(2, 4) * 2;
+                const eaten = parts / 2;
+                return {
+                    type: "mcq", typeLabel: "Soal Cerita Pecahan",
+                    question: `Sebuah pizza luar angkasa dipotong menjadi ${parts} bagian sama besar. ${name} memakan ${eaten} potong. Berapa nilai pecahan pizza yang dimakan?`,
+                    options: this.shuffle(["1/2", "1/3", "1/4", "2/3"]), answer: "1/2",
+                    explanation: `${eaten} dari ${parts} bagian adalah ${eaten}/${parts} yang disederhanakan menjadi 1/2.`
+                };
+            }
+            const x = this.rand(3, 8 + scale);
+            return {
+                type: "mcq", typeLabel: "Soal Cerita Logika",
+                question: `Umur Robot Alpha adalah ${x} tahun. Umur Robot Beta dua kali lipat umur Alpha ditambah 3 tahun. Berapa umur Robot Beta?`,
+                options: this.makeDistractors(x * 2 + 3), answer: String(x * 2 + 3),
+                explanation: `Dua kali umur Alpha = ${x} × 2 = ${x * 2}. Ditambah 3 tahun = ${x * 2 + 3} tahun.`
+            };
+        },
+
+        buildPattern(worldId, scale) {
+            const step = this.rand(2, 3 + Math.min(scale, 7));
+            const start = this.rand(1, 10 + scale);
+            const seq = [start, start + step, start + step * 2, start + step * 3];
+            const ans = start + step * 4;
+            return {
+                type: "mcq",
+                typeLabel: "Permainan Pola Bilangan",
+                question: `Lanjutkan pola bilangan berikut ini:\n${seq.join(" , ")} , ... ?`,
+                options: this.makeDistractors(ans),
+                answer: String(ans),
+                explanation: `Pola bertambah +${step} setiap langkah. Jadi ${seq[3]} + ${step} = ${ans}.`
+            };
+        },
+
+        buildLogic(worldId, scale) {
+            const a = this.rand(2, 6 + scale);
+            const b = this.rand(2, 5 + scale);
+            const sum = a + b;
+            return {
+                type: "mcq",
+                typeLabel: "Tantangan Logika",
+                question: `Jika ⭐ + ⭐ = ${a * 2}, dan ⭐ + 🌙 = ${sum}, maka berapakah nilai 🌙 ?`,
+                options: this.makeDistractors(b),
+                answer: String(b),
+                explanation: `Dari ⭐ + ⭐ = ${a * 2}, kita tahu ⭐ = ${a}. Maka 🌙 = ${sum} - ${a} = ${b}.`
+            };
+        },
+
+        buildMatching(worldId, scale) {
+            const pairs = [];
+            const usedAns = new Set();
+            let guard = 0;
+            while (pairs.length < 3 && guard < 30) {
+                guard++;
+                const op = this.getBaseOp(worldId, scale);
+                if (!usedAns.has(String(op.ans))) {
+                    usedAns.add(String(op.ans));
+                    pairs.push({ left: op.expr, right: String(op.ans) });
+                }
+            }
+            return {
+                type: "matching",
+                typeLabel: "Mencocokkan Angka",
+                question: "Cocokkan setiap operasi di kiri dengan hasil yang tepat di kanan!",
+                pairs,
+                answer: "MATCHED_ALL",
+                explanation: pairs.map(p => `${p.left} = ${p.right}`).join(" | ")
+            };
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 5. AR CATCH NUMBER ENGINE (WEBRTC CAMERA + THREE.JS 3D)
+     * ==========================================================
+     */
+    const ARGameEngine = {
+        scene: null,
+        camera: null,
+        renderer: null,
+        raycaster: null,
+        cubes: [],
+        animId: null,
+        isRunning: false,
+        isPaused: false,
+        cameraActive: false,
+        mediaStream: null,
+        score: 0,
+        caughtCount: 0,
+        timeLeft: 60,
+        timerInterval: null,
+        currentMission: null,
+        bonusModal: null,
+
+        openScreen() {
+            UIManager.showScreen("screen-ar");
+            setTimeout(() => this.initThree(), 80);
+        },
+
+        initThree() {
+            const container = document.getElementById("ar-stage-container");
+            const canvas = document.getElementById("ar-three-canvas");
+            if (!container || !canvas || typeof THREE === "undefined") return;
+
+            if (!this.renderer) {
+                this.scene = new THREE.Scene();
+                this.camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 100);
+                this.camera.position.z = 9;
+
+                this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.raycaster = new THREE.Raycaster();
+
+                // Lights
+                const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+                this.scene.add(ambient);
+                const dirLight = new THREE.DirectionalLight(0x00f0ff, 0.9);
+                dirLight.position.set(5, 8, 10);
+                this.scene.add(dirLight);
+
+                // Pointer event for both desktop click and mobile touch
+                canvas.addEventListener("pointerdown", (e) => this.handlePointerDown(e));
+                window.addEventListener("resize", () => this.resize());
+            }
+
+            this.resize();
+            this.startLoop();
+        },
+
+        resize() {
+            const container = document.getElementById("ar-stage-container");
+            if (!container || !this.renderer || !this.camera) return;
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            if (w === 0 || h === 0) return;
+            this.camera.aspect = w / h;
+            this.camera.updateProjectionMatrix();
+            this.renderer.setSize(w, h, false);
+        },
+
+        makeNumberTexture(num, bgColor) {
+            const c = document.createElement("canvas");
+            c.width = 256;
+            c.height = 256;
+            const ctx = c.getContext("2d");
+
+            // Rounded vibrant cube face
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, 256, 256);
+
+            // Neon border
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 14;
+            ctx.strokeRect(10, 10, 236, 236);
+
+            // Number text
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 130px Fredoka, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.shadowColor = "rgba(0,0,0,0.45)";
+            ctx.shadowBlur = 12;
+            ctx.fillText(String(num), 128, 134);
+
+            return new THREE.CanvasTexture(c);
+        },
+
+        generateMission() {
+            const a = QuestionGenerator.rand(2, 9);
+            const b = QuestionGenerator.rand(2, 9);
+            const missions = [
+                { text: "Tangkap angka GENAP!", check: (n) => n % 2 === 0, guarantee: () => QuestionGenerator.rand(1, 9) * 2 },
+                { text: "Tangkap angka GANJIL!", check: (n) => n % 2 !== 0, guarantee: () => QuestionGenerator.rand(0, 8) * 2 + 1 },
+                { text: "Tangkap angka KELIPATAN 3!", check: (n) => n % 3 === 0 && n > 0, guarantee: () => QuestionGenerator.rand(1, 6) * 3 },
+                { text: `Tangkap hasil dari ${a} + ${b}!`, check: (n) => n === a + b, guarantee: () => a + b },
+                { text: "Tangkap angka TERBESAR di layar!", isMax: true, check: (n, all) => n === Math.max(...all), guarantee: () => QuestionGenerator.rand(15, 25) }
+            ];
+            this.currentMission = missions[QuestionGenerator.rand(0, missions.length - 1)];
+            document.getElementById("ar-mission-text").textContent = this.currentMission.text;
+        },
+
+        spawnCubes() {
+            this.clearCubes();
+            const colors = ["#0066ff", "#8b5cf6", "#f43f8e", "#10b981", "#f59e0b", "#06b6d4"];
+            const values = [];
+
+            // Guarantee at least 2 valid targets
+            values.push(this.currentMission.guarantee());
+            if (!this.currentMission.isMax) values.push(this.currentMission.guarantee());
+
+            while (values.length < 7) {
+                const v = QuestionGenerator.rand(1, 20);
+                if (!values.includes(v)) values.push(v);
+            }
+
+            const shuffled = QuestionGenerator.shuffle(values);
+
+            shuffled.forEach((num, i) => {
+                const geom = new THREE.BoxGeometry(1.45, 1.45, 1.45);
+                const tex = this.makeNumberTexture(num, colors[i % colors.length]);
+                const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.25, metalness: 0.15 });
+                const mesh = new THREE.Mesh(geom, mat);
+
+                mesh.position.set(
+                    (Math.random() - 0.5) * 9,
+                    (Math.random() - 0.5) * 5.2,
+                    (Math.random() - 0.5) * 2.5
+                );
+                mesh.userData = {
+                    value: num,
+                    vx: (Math.random() - 0.5) * 0.032,
+                    vy: (Math.random() - 0.5) * 0.025,
+                    rotSpeed: 0.01 + Math.random() * 0.015
+                };
+                this.scene.add(mesh);
+                this.cubes.push(mesh);
+            });
+        },
+
+        clearCubes() {
+            if (!this.scene) return;
+            this.cubes.forEach(c => {
+                this.scene.remove(c);
+                c.geometry.dispose();
+                c.material.map.dispose();
+                c.material.dispose();
+            });
+            this.cubes = [];
+        },
+
+        startGame() {
+            AudioEngine.playClick();
+            this.score = 0;
+            this.caughtCount = 0;
+            this.timeLeft = 60;
+            this.isRunning = true;
+            this.isPaused = false;
+
+            document.getElementById("ar-score").textContent = "0";
+            document.getElementById("ar-caught").textContent = "0";
+            document.getElementById("ar-timer").textContent = "60";
+            document.getElementById("btn-ar-pause").disabled = false;
+            document.getElementById("ar-pause-overlay").classList.add("d-none");
+            document.getElementById("ar-pause-overlay").classList.remove("d-flex");
+
+            this.generateMission();
+            this.spawnCubes();
+
+            clearInterval(this.timerInterval);
+            this.timerInterval = setInterval(() => {
+                if (!this.isPaused && this.isRunning) {
+                    this.timeLeft--;
+                    document.getElementById("ar-timer").textContent = this.timeLeft;
+                    if (this.timeLeft <= 0) {
+                        this.finishARSession();
+                    }
+                }
+            }, 1000);
+        },
+
+        togglePause() {
+            if (!this.isRunning) return;
+            this.isPaused = !this.isPaused;
+            const ov = document.getElementById("ar-pause-overlay");
+            if (this.isPaused) {
+                ov.classList.remove("d-none");
+                ov.classList.add("d-flex");
+            } else {
+                ov.classList.add("d-none");
+                ov.classList.remove("d-flex");
+            }
+        },
+
+        restartGame() {
+            this.startGame();
+        },
+
+        handlePointerDown(event) {
+            if (!this.isRunning || this.isPaused) return;
+            const canvas = document.getElementById("ar-three-canvas");
+            const rect = canvas.getBoundingClientRect();
+            const mouse = new THREE.Vector2(
+                ((event.clientX - rect.left) / rect.width) * 2 - 1,
+                -((event.clientY - rect.top) / rect.height) * 2 + 1
+            );
+
+            this.raycaster.setFromCamera(mouse, this.camera);
+            const hits = this.raycaster.intersectObjects(this.cubes);
+            if (hits.length > 0) {
+                const hitCube = hits[0].object;
+                const val = hitCube.userData.value;
+                const allVals = this.cubes.map(c => c.userData.value);
+                const isCorrect = this.currentMission.check(val, allVals);
+
+                if (isCorrect) {
+                    AudioEngine.playCorrect();
+                    this.score += 100;
+                    this.caughtCount++;
+                    StorageManager.state.arCaughtTotal++;
+                    StorageManager.updateMissionProgress("m2", 1);
+                    StorageManager.addXP(25);
+
+                    this.spawnFloatText(event.clientX - rect.left, event.clientY - rect.top, "+100 ⭐", "#fbbf24");
+                    document.getElementById("ar-score").textContent = this.score;
+                    document.getElementById("ar-caught").textContent = this.caughtCount;
+
+                    // Trigger bonus challenge every 3 catches
+                    if (this.caughtCount % 3 === 0) {
+                        this.triggerBonusChallenge();
+                    } else {
+                        this.generateMission();
+                        this.spawnCubes();
+                    }
+                } else {
+                    AudioEngine.playWrong();
+                    this.spawnFloatText(event.clientX - rect.left, event.clientY - rect.top, "Coba lagi!", "#fb7185");
+                    // Visual shake effect
+                    hitCube.scale.set(0.75, 0.75, 0.75);
+                    setTimeout(() => { if (hitCube) hitCube.scale.set(1, 1, 1); }, 180);
+                }
+            }
+        },
+
+        spawnFloatText(x, y, text, color) {
+            const stage = document.getElementById("ar-stage-container");
+            const el = document.createElement("div");
+            el.className = "ar-float-score";
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.color = color;
+            el.textContent = text;
+            stage.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        },
+
+        triggerBonusChallenge() {
+            this.isPaused = true;
+            const a = QuestionGenerator.rand(4, 15);
+            const b = QuestionGenerator.rand(3, 12);
+            const ans = a + b;
+            const opts = QuestionGenerator.makeDistractors(ans, 3);
+
+            document.getElementById("ar-bonus-question").textContent = `${a} + ${b} = ?`;
+            const box = document.getElementById("ar-bonus-options");
+            box.innerHTML = "";
+            opts.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "btn-game btn-cyan";
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (String(opt) === String(ans)) {
+                        AudioEngine.playVictory();
+                        this.score += 150;
+                        StorageManager.addXP(50);
+                        document.getElementById("ar-score").textContent = this.score;
+                        UIManager.toast("🌟 Bonus Benar! +150 Poin & +50 XP!", "gold");
+                    } else {
+                        AudioEngine.playWrong();
+                        UIManager.toast(`Jawaban tepat adalah ${ans}. Tetap semangat!`, "info");
+                    }
+                    this.bonusModal.hide();
+                    this.isPaused = false;
+                    this.generateMission();
+                    this.spawnCubes();
+                };
+                box.appendChild(btn);
+            });
+
+            this.bonusModal = bootstrap.Modal.getOrCreateInstance(document.getElementById("arChallengeModal"));
+            this.bonusModal.show();
+        },
+
+        finishARSession() {
+            this.isRunning = false;
+            clearInterval(this.timerInterval);
+            this.clearCubes();
+            AudioEngine.playVictory();
+            UIManager.toast(`🏆 Sesi AR Selesai! Skor: ${this.score} (${this.caughtCount} angka tertangkap)`, "gold");
+            document.getElementById("ar-mission-text").textContent = `Selesai! Skor Akhir: ${this.score} Poin. Tekan MULAI untuk main lagi!`;
+            UIManager.refreshStats();
+        },
+
+        async toggleCamera() {
+            const video = document.getElementById("ar-video-feed");
+            const btn = document.getElementById("btn-ar-camera");
+            const badge = document.getElementById("ar-mode-badge");
+
+            if (this.cameraActive) {
+                this.stopCamera();
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                UIManager.toast("Kamera tidak didukung di browser ini. Menggunakan Mode Simulasi AR 3D.", "info");
+                return;
+            }
+
+            try {
+                this.mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "environment" },
+                    audio: false
+                });
+                video.srcObject = this.mediaStream;
+                video.style.display = "block";
+                this.cameraActive = true;
+                btn.innerHTML = '<i class="fa-solid fa-video-slash"></i> Matikan Kamera (Simulasi)';
+                badge.textContent = "Kamera AR Aktif";
+                badge.className = "badge bg-success";
+                UIManager.toast("📷 Kamera AR Aktif! Arahkan dan tangkap angka 3D!", "success");
+            } catch (err) {
+                UIManager.toast("Izin kamera ditolak/tidak tersedia. Beralih ke Mode Simulasi AR 3D.", "info");
+            }
+        },
+
+        stopCamera() {
+            const video = document.getElementById("ar-video-feed");
+            const btn = document.getElementById("btn-ar-camera");
+            const badge = document.getElementById("ar-mode-badge");
+            if (this.mediaStream) {
+                this.mediaStream.getTracks().forEach(t => t.stop());
+                this.mediaStream = null;
+            }
+            if (video) video.style.display = "none";
+            this.cameraActive = false;
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-camera"></i> Aktifkan Kamera AR';
+            if (badge) {
+                badge.textContent = "Simulasi 3D";
+                badge.className = "badge bg-info text-dark";
+            }
+        },
+
+        startLoop() {
+            if (this.animId) cancelAnimationFrame(this.animId);
+            const animate = () => {
+                this.animId = requestAnimationFrame(animate);
+                if (!this.isPaused && this.cubes.length > 0) {
+                    this.cubes.forEach(c => {
+                        c.rotation.x += c.userData.rotSpeed;
+                        c.rotation.y += c.userData.rotSpeed * 1.2;
+                        c.position.x += c.userData.vx;
+                        c.position.y += c.userData.vy;
+                        if (Math.abs(c.position.x) > 5.2) c.userData.vx *= -1;
+                        if (Math.abs(c.position.y) > 3.1) c.userData.vy *= -1;
+                    });
+                }
+                if (this.renderer && this.scene && this.camera) {
+                    this.renderer.render(this.scene, this.camera);
+                }
+            };
+            animate();
+        },
+
+        exitAR() {
+            this.isRunning = false;
+            clearInterval(this.timerInterval);
+            this.stopCamera();
+            if (this.animId) {
+                cancelAnimationFrame(this.animId);
+                this.animId = null;
+            }
+            UIManager.showScreen("screen-home");
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 6. QUIZ ENGINE (10 QUESTIONS PER LEVEL, SCORING & STARS)
+     * ==========================================================
+     */
+    const QuizEngine = {
+        worldId: 0,
+        level: 1,
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        correctCount: 0,
+        streak: 0,
+        userAnswer: null,
+        answered: false,
+        timerInterval: null,
+        timeLeft: 20,
+        // Matching state
+        matchSelectedLeft: null,
+        matchedPairs: 0,
+
+        startLevel(worldId, level) {
+            this.worldId = worldId;
+            this.level = level;
+            this.questions = QuestionGenerator.generateLevelQuestions(worldId, level);
+            this.currentIndex = 0;
+            this.score = 0;
+            this.correctCount = 0;
+            this.streak = 0;
+
+            const world = WORLDS_CONFIG[worldId];
+            document.getElementById("quiz-world-badge").textContent = `${world.short} • Level ${level}`;
+            const modeMap = { practice: "Latihan Cerdas", timed: "Tantangan Waktu", adventure: "Petualangan" };
+            document.getElementById("quiz-mode-pill").textContent = modeMap[StorageManager.state.currentMode] || "Petualangan";
+
+            UIManager.showScreen("screen-quiz");
+            this.renderQuestion();
+        },
+
+        renderQuestion() {
+            clearInterval(this.timerInterval);
+            const q = this.questions[this.currentIndex];
+            this.userAnswer = null;
+            this.answered = false;
+            this.matchSelectedLeft = null;
+            this.matchedPairs = 0;
+
+            document.getElementById("quiz-q-num").textContent = this.currentIndex + 1;
+            document.getElementById("quiz-score").textContent = this.score;
+            document.getElementById("quiz-progress-bar").style.width = `${((this.currentIndex + 1) / 10) * 100}%`;
+            document.getElementById("quiz-type-badge").textContent = q.typeLabel;
+            document.getElementById("quiz-question-text").innerText = q.question;
+
+            // Streak badge
+            const streakEl = document.getElementById("quiz-streak-badge");
+            if (this.streak >= 2) {
+                streakEl.classList.remove("d-none");
+                streakEl.innerHTML = `<i class="fa-solid fa-fire me-1"></i>Beruntun x${this.streak}`;
+            } else {
+                streakEl.classList.add("d-none");
+            }
+
+            // Reset feedback & buttons
+            document.getElementById("quiz-feedback-box").classList.add("d-none");
+            document.getElementById("btn-quiz-check").classList.remove("d-none");
+            document.getElementById("btn-quiz-next").classList.add("d-none");
+            document.getElementById("btn-quiz-retry-q").classList.add("d-none");
+
+            const area = document.getElementById("quiz-answer-area");
+            area.innerHTML = "";
+
+            if (q.type === "mcq" || q.type === "truefalse") {
+                const grid = document.createElement("div");
+                grid.className = "row g-3";
+                const letters = ["A", "B", "C", "D"];
+                q.options.forEach((opt, idx) => {
+                    const col = document.createElement("div");
+                    col.className = q.type === "truefalse" ? "col-6" : "col-md-6";
+                    const btn = document.createElement("button");
+                    btn.className = "option-btn";
+                    btn.dataset.val = opt;
+                    btn.innerHTML = `<span class="badge bg-info text-dark rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">${letters[idx]}</span> <span>${opt}</span>`;
+                    btn.onclick = () => {
+                        if (this.answered) return;
+                        AudioEngine.playClick();
+                        grid.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                        btn.classList.add("selected");
+                        this.userAnswer = String(opt);
+                    };
+                    col.appendChild(btn);
+                    grid.appendChild(col);
+                });
+                area.appendChild(grid);
+            } else if (q.type === "input") {
+                area.innerHTML = `
+                    <div class="d-flex flex-column align-items-center">
+                        <input type="text" id="quiz-short-input" class="form-control form-control-futuristic text-center fs-2 fw-bold" style="max-width:280px;" placeholder="Ketik angka..." autocomplete="off">
+                        <small class="text-info mt-2">Gunakan titik (.) untuk angka desimal, misal 3.5</small>
+                    </div>
+                `;
+                const inp = document.getElementById("quiz-short-input");
+                inp.addEventListener("input", () => { this.userAnswer = inp.value.trim(); });
+                inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !this.answered) this.checkAnswer(); });
+                setTimeout(() => inp.focus(), 100);
+            } else if (q.type === "dnd") {
+                area.innerHTML = `
+                    <div class="text-center mb-4">
+                        <span class="font-game fs-2 me-2">${q.equationPrefix}</span>
+                        <div id="dnd-target-box" class="dnd-dropzone">?</div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center gap-3" id="dnd-chips-box"></div>
+                    <div class="text-center mt-2"><small class="text-light opacity-75">Seret (drag) atau ketuk angka untuk memasukkannya ke kotak kosong.</small></div>
+                `;
+                const target = document.getElementById("dnd-target-box");
+                const chipsBox = document.getElementById("dnd-chips-box");
+
+                target.ondragover = (e) => { e.preventDefault(); target.classList.add("drag-over"); };
+                target.ondragleave = () => target.classList.remove("drag-over");
+                target.ondrop = (e) => {
+                    e.preventDefault();
+                    target.classList.remove("drag-over");
+                    const val = e.dataTransfer.getData("text/plain");
+                    if (!this.answered && val) {
+                        target.textContent = val;
+                        this.userAnswer = val;
+                        AudioEngine.playClick();
+                    }
+                };
+
+                q.chips.forEach(chipVal => {
+                    const chip = document.createElement("div");
+                    chip.className = "dnd-chip";
+                    chip.draggable = true;
+                    chip.textContent = chipVal;
+                    chip.ondragstart = (e) => e.dataTransfer.setData("text/plain", String(chipVal));
+                    chip.onclick = () => {
+                        if (this.answered) return;
+                        AudioEngine.playClick();
+                        chipsBox.querySelectorAll(".dnd-chip").forEach(c => c.classList.remove("selected-chip"));
+                        chip.classList.add("selected-chip");
+                        target.textContent = chipVal;
+                        this.userAnswer = String(chipVal);
+                    };
+                    chipsBox.appendChild(chip);
+                });
+            } else if (q.type === "matching") {
+                const leftItems = QuestionGenerator.shuffle(q.pairs.map((p, i) => ({ id: i, text: p.left })));
+                const rightItems = QuestionGenerator.shuffle(q.pairs.map((p, i) => ({ id: i, text: p.right })));
+
+                area.innerHTML = `
+                    <div class="row g-3">
+                        <div class="col-6 d-flex flex-column gap-2" id="match-left-col"></div>
+                        <div class="col-6 d-flex flex-column gap-2" id="match-right-col"></div>
+                    </div>
+                    <div class="text-center mt-3"><small class="text-info">Ketuk 1 soal di kiri lalu ketuk pasangannya di kanan!</small></div>
+                `;
+
+                const lCol = document.getElementById("match-left-col");
+                const rCol = document.getElementById("match-right-col");
+
+                leftItems.forEach(item => {
+                    const el = document.createElement("div");
+                    el.className = "match-item";
+                    el.textContent = item.text;
+                    el.dataset.id = item.id;
+                    el.onclick = () => {
+                        if (this.answered || el.classList.contains("matched-done")) return;
+                        lCol.querySelectorAll(".match-item").forEach(x => x.classList.remove("active-match"));
+                        el.classList.add("active-match");
+                        this.matchSelectedLeft = el;
+                        AudioEngine.playClick();
+                    };
+                    lCol.appendChild(el);
+                });
+
+                rightItems.forEach(item => {
+                    const el = document.createElement("div");
+                    el.className = "match-item";
+                    el.textContent = item.text;
+                    el.dataset.id = item.id;
+                    el.onclick = () => {
+                        if (this.answered || !this.matchSelectedLeft || el.classList.contains("matched-done")) return;
+                        if (this.matchSelectedLeft.dataset.id === el.dataset.id) {
+                            AudioEngine.playCorrect();
+                            this.matchSelectedLeft.classList.remove("active-match");
+                            this.matchSelectedLeft.classList.add("matched-done");
+                            el.classList.add("matched-done");
+                            this.matchSelectedLeft = null;
+                            this.matchedPairs++;
+                            if (this.matchedPairs === q.pairs.length) {
+                                this.userAnswer = "MATCHED_ALL";
+                                this.checkAnswer();
+                            }
+                        } else {
+                            AudioEngine.playWrong();
+                            el.style.borderColor = "#fb7185";
+                            setTimeout(() => { el.style.borderColor = ""; }, 350);
+                        }
+                    };
+                    rCol.appendChild(el);
+                });
+            }
+
+            // Start Timer if Mode is Timed Challenge
+            const timerWrap = document.getElementById("quiz-timer-wrap");
+            if (StorageManager.state.currentMode === "timed") {
+                timerWrap.classList.remove("d-none");
+                const maxSec = Number(StorageManager.state.settings.timerSeconds) || 20;
+                this.timeLeft = maxSec;
+                this.updateTimerUI(maxSec);
+                this.timerInterval = setInterval(() => {
+                    this.timeLeft--;
+                    this.updateTimerUI(maxSec);
+                    if (this.timeLeft <= 0) {
+                        clearInterval(this.timerInterval);
+                        if (!this.answered) this.checkAnswer(true);
+                    }
+                }, 1000);
+            } else {
+                timerWrap.classList.add("d-none");
+            }
+        },
+
+        updateTimerUI(maxSec) {
+            document.getElementById("quiz-timer-text").textContent = `${this.timeLeft} detik`;
+            document.getElementById("quiz-timer-bar").style.width = `${(this.timeLeft / maxSec) * 100}%`;
+        },
+
+        checkAnswer(timedOut = false) {
+            if (this.answered) return;
+            const q = this.questions[this.currentIndex];
+
+            if (!timedOut && (this.userAnswer === null || this.userAnswer === "")) {
+                UIManager.toast("Pilih atau isi jawabanmu terlebih dahulu ya!", "info");
+                return;
+            }
+
+            clearInterval(this.timerInterval);
+            this.answered = true;
+
+            const isCorrect = !timedOut && String(this.userAnswer).toLowerCase() === String(q.answer).toLowerCase();
+
+            // Highlight MCQ buttons
+            document.querySelectorAll("#quiz-answer-area .option-btn").forEach(btn => {
+                btn.disabled = true;
+                if (String(btn.dataset.val) === String(q.answer)) btn.classList.add("correct");
+                else if (btn.classList.contains("selected") && !isCorrect) btn.classList.add("wrong");
+            });
+
+            const fbBox = document.getElementById("quiz-feedback-box");
+            const fbIcon = document.getElementById("quiz-feedback-icon");
+            const fbTitle = document.getElementById("quiz-feedback-title");
+            const fbExp = document.getElementById("quiz-feedback-explanation");
+
+            fbBox.classList.remove("d-none");
+
+            if (isCorrect) {
+                AudioEngine.playCorrect();
+                let gained = 100;
+                let bonusText = "";
+                if (StorageManager.state.currentMode === "timed") {
+                    const timeBonus = this.timeLeft * 5;
+                    gained += timeBonus;
+                    bonusText = ` (+${timeBonus} Bonus Cepat!)`;
+                }
+                this.score += gained;
+                this.correctCount++;
+                this.streak++;
+                StorageManager.state.totalCorrect++;
+
+                fbBox.style.background = "rgba(16, 185, 129, 0.25)";
+                fbBox.style.border = "1.5px solid #34d399";
+                fbIcon.className = "fa-solid fa-circle-check fa-lg text-success";
+                fbTitle.textContent = `Hebat! Jawaban Benar! +${gained} Poin${bonusText}`;
+            } else {
+                AudioEngine.playWrong();
+                this.streak = 0;
+                StorageManager.state.totalWrong++;
+
+                fbBox.style.background = "rgba(244, 63, 94, 0.25)";
+                fbBox.style.border = "1.5px solid #fb7185";
+                fbIcon.className = "fa-solid fa-circle-xmark fa-lg text-danger";
+                fbTitle.textContent = timedOut ? "Waktu Habis! (0 Poin)" : `Belum Tepat! Jawaban benar: ${q.answer}`;
+
+                // Allow retry in Practice Mode
+                if (StorageManager.state.currentMode === "practice") {
+                    document.getElementById("btn-quiz-retry-q").classList.remove("d-none");
+                }
+            }
+
+            StorageManager.state.totalSolved++;
+            StorageManager.updateMissionProgress("m1", 1);
+            StorageManager.save();
+
+            fbExp.textContent = `Pembahasan: ${q.explanation}`;
+            document.getElementById("quiz-score").textContent = this.score;
+            document.getElementById("btn-quiz-check").classList.add("d-none");
+
+            const nextBtn = document.getElementById("btn-quiz-next");
+            nextBtn.classList.remove("d-none");
+            nextBtn.innerHTML = this.currentIndex === 9
+                ? 'Lihat Hasil <i class="fa-solid fa-trophy ms-1"></i>'
+                : 'Soal Berikutnya <i class="fa-solid fa-arrow-right ms-1"></i>';
+        },
+
+        retryCurrentQuestion() {
+            this.renderQuestion();
+        },
+
+        nextQuestion() {
+            AudioEngine.playClick();
+            if (this.currentIndex < 9) {
+                this.currentIndex++;
+                this.renderQuestion();
+            } else {
+                this.finishLevel();
+            }
+        },
+
+        finishLevel() {
+            clearInterval(this.timerInterval);
+            const pct = Math.round((this.correctCount / 10) * 100);
+            let stars = 0;
+            if (pct >= 90) stars = 3;
+            else if (pct >= 70) stars = 2;
+            else if (pct >= 50) stars = 1;
+
+            // Level completion bonus
+            let levelBonus = stars >= 1 ? 200 : 0;
+            const finalScore = this.score + levelBonus;
+            const xpGained = Math.round(finalScore / 5) + stars * 50;
+
+            // Update Progress in Storage
+            const prog = StorageManager.state.worldsProgress[this.worldId][this.level];
+            prog.bestScore = Math.max(prog.bestScore, finalScore);
+            prog.stars = Math.max(prog.stars, stars);
+            if (stars >= 1) {
+                prog.completed = true;
+                if (this.level < 10) {
+                    StorageManager.state.worldsProgress[this.worldId][this.level + 1].unlocked = true;
+                }
+            }
+            if (stars === 3) StorageManager.state.perfectLevels++;
+            if (stars >= 2) StorageManager.updateMissionProgress("m3", 1);
+
+            StorageManager.addXP(xpGained);
+            StorageManager.save();
+
+            // Optional Google Sheets Sync
+            StorageManager.syncToGoogleSheets({
+                playerName: StorageManager.state.playerName,
+                worldName: WORLDS_CONFIG[this.worldId].name,
+                level: this.level,
+                mode: StorageManager.state.currentMode,
+                score: finalScore,
+                correct: this.correctCount,
+                stars
+            });
+
+            // Render Result Screen
+            UIManager.showScreen("screen-result");
+            AudioEngine.playVictory();
+
+            document.getElementById("res-score").textContent = finalScore;
+            document.getElementById("res-correct").textContent = `${this.correctCount}/10`;
+            document.getElementById("res-xp").textContent = xpGained;
+            document.getElementById("res-pct").textContent = `${pct}%`;
+
+            document.getElementById("result-title").textContent =
+                stars === 3 ? "SEMPURNA! Bintang Galaksi!" :
+                stars === 2 ? "Hebat Sekali, Penjelajah!" :
+                stars === 1 ? "Bagus! Level Berhasil Dibuka!" :
+                "Yuk Coba Lagi, Kamu Pasti Bisa!";
+
+            document.getElementById("result-subtitle").textContent =
+                stars >= 1
+                    ? (this.level < 10 ? `Level ${this.level + 1} di ${WORLDS_CONFIG[this.worldId].name} kini terbuka!` : `Selamat! Kamu menaklukkan seluruh level di dunia ini!`)
+                    : "Raih minimal 50% (5 jawaban benar) untuk mendapatkan bintang dan membuka level berikutnya.";
+
+            // Animate Stars
+            [1, 2, 3].forEach(i => {
+                const el = document.getElementById(`res-star-${i}`);
+                el.classList.remove("earned");
+                if (i <= stars) {
+                    setTimeout(() => el.classList.add("earned"), i * 240);
+                }
+            });
+
+            const nextBtn = document.getElementById("btn-res-next");
+            if (stars >= 1 && this.level < 10) {
+                nextBtn.classList.remove("d-none");
+            } else {
+                nextBtn.classList.add("d-none");
+            }
+
+            UIManager.refreshStats();
+        },
+
+        playNextLevel() {
+            if (this.level < 10) this.startLevel(this.worldId, this.level + 1);
+        },
+
+        replayLevel() {
+            this.startLevel(this.worldId, this.level);
+        },
+
+        confirmExit() {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("exitQuizModal")).show();
+        },
+
+        forceExit() {
+            clearInterval(this.timerInterval);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("exitQuizModal")).hide();
+            UIManager.openWorldLevels(this.worldId);
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 7. TEACHER MANAGER (MODE GURU, BANK SOAL, CSV, SHEETS)
+     * ==========================================================
+     */
+    const TeacherManager = {
+        PIN: "1234",
+
+        openPinModal() {
+            document.getElementById("teacher-pin-input").value = "";
+            document.getElementById("teacher-pin-error").classList.add("d-none");
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("teacherPinModal")).show();
+        },
+
+        verifyPin() {
+            const val = document.getElementById("teacher-pin-input").value.trim();
+            if (val === this.PIN) {
+                bootstrap.Modal.getOrCreateInstance(document.getElementById("teacherPinModal")).hide();
+                UIManager.showScreen("screen-teacher");
+                this.renderDashboard();
+            } else {
+                document.getElementById("teacher-pin-error").classList.remove("d-none");
+                AudioEngine.playWrong();
+            }
+        },
+
+        getAllStudents() {
+            const s = StorageManager.state;
+            const currentStudent = {
+                name: `${s.playerName} (Aktif)`,
+                avatar: s.avatar,
+                level: s.playerLevel,
+                stars: s.totalStars,
+                xp: s.xp,
+                correct: s.totalCorrect,
+                wrong: s.totalWrong
+            };
+            return [currentStudent, ...s.otherStudents];
+        },
+
+        renderDashboard() {
+            const students = this.getAllStudents();
+            let totCorrect = 0, totWrong = 0;
+
+            const tbody = document.getElementById("teacher-students-tbody");
+            tbody.innerHTML = "";
+
+            students.forEach(st => {
+                totCorrect += st.correct;
+                totWrong += st.wrong;
+                const totalQ = st.correct + st.wrong;
+                const avg = totalQ > 0 ? Math.round((st.correct / totalQ) * 100) : 0;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><span class="me-2">${st.avatar}</span><strong>${st.name}</strong></td>
+                    <td>Lv.${st.level} <small class="text-info">(${st.xp} XP)</small></td>
+                    <td class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i>${st.stars}</td>
+                    <td><span class="text-success">${st.correct}</span> / <span class="text-danger">${st.wrong}</span></td>
+                    <td><span class="badge ${avg >= 70 ? 'bg-success' : 'bg-warning text-dark'}">${avg}%</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const grandTotal = totCorrect + totWrong;
+            const grandAvg = grandTotal > 0 ? Math.round((totCorrect / grandTotal) * 100) : 0;
+
+            document.getElementById("t-total-students").textContent = students.length;
+            document.getElementById("t-avg-score").textContent = `${grandAvg}%`;
+            document.getElementById("t-total-correct").textContent = totCorrect;
+            document.getElementById("t-total-wrong").textContent = totWrong;
+
+            // Load settings values
+            document.getElementById("t-setting-diff").value = StorageManager.state.settings.difficulty;
+            document.getElementById("t-setting-timer").value = StorageManager.state.settings.timerSeconds;
+            document.getElementById("t-sheets-url").value = StorageManager.state.settings.sheetsUrl || "";
+
+            this.renderCustomQuestions();
+        },
+
+        renderCustomQuestions() {
+            const list = document.getElementById("teacher-custom-q-list");
+            const qs = StorageManager.state.customQuestions || [];
+            if (qs.length === 0) {
+                list.innerHTML = `<div class="small text-light opacity-50 text-center py-2">Belum ada soal kustom. Tambahkan soal di atas agar muncul di permainan siswa.</div>`;
+                return;
+            }
+            list.innerHTML = "";
+            qs.forEach((q, idx) => {
+                const div = document.createElement("div");
+                div.className = "p-2 px-3 rounded-3 bg-white bg-opacity-10 d-flex justify-content-between align-items-center gap-2";
+                div.innerHTML = `
+                    <div class="small">
+                        <span class="badge bg-info text-dark me-1">${WORLDS_CONFIG[q.worldId].short}</span>
+                        <strong>${q.question}</strong> &rarr; <span class="text-warning">${q.answer}</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="TeacherManager.deleteCustomQuestion(${idx})"><i class="fa-solid fa-trash fa-xs"></i></button>
+                `;
+                list.appendChild(div);
+            });
+        },
+
+        addCustomQuestion(e) {
+            e.preventDefault();
+            const worldId = Number(document.getElementById("tq-world").value);
+            const question = document.getElementById("tq-question").value.trim();
+            const answer = document.getElementById("tq-answer").value.trim();
+            const distractors = document.getElementById("tq-distractors").value.split(",").map(s => s.trim()).filter(Boolean);
+            const explanation = document.getElementById("tq-explanation").value.trim();
+
+            if (distractors.length < 1) {
+                UIManager.toast("Masukkan minimal 1 pilihan pengecoh dipisahkan koma.", "info");
+                return;
+            }
+
+            StorageManager.state.customQuestions.push({ worldId, question, answer, distractors, explanation });
+            StorageManager.save();
+            e.target.reset();
+            this.renderCustomQuestions();
+            UIManager.toast("✅ Soal baru berhasil ditambahkan ke Bank Soal!", "success");
+        },
+
+        deleteCustomQuestion(idx) {
+            StorageManager.state.customQuestions.splice(idx, 1);
+            StorageManager.save();
+            this.renderCustomQuestions();
+            UIManager.toast("Soal dihapus dari Bank Soal.", "info");
+        },
+
+        saveSettings() {
+            StorageManager.state.settings.difficulty = document.getElementById("t-setting-diff").value;
+            const t = Math.max(10, Math.min(60, Number(document.getElementById("t-setting-timer").value) || 20));
+            StorageManager.state.settings.timerSeconds = t;
+            StorageManager.save();
+            document.getElementById("mode-timer-preview").textContent = t;
+            UIManager.toast("⚙️ Pengaturan kesulitan & batas waktu disimpan!", "success");
+        },
+
+        saveSheetsUrl() {
+            StorageManager.state.settings.sheetsUrl = document.getElementById("t-sheets-url").value.trim();
+            StorageManager.save();
+            UIManager.toast("🔗 URL Google Sheets berhasil disimpan!", "success");
+        },
+
+        openAppsScriptModal() {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("appsScriptModal")).show();
+        },
+
+        copyAppsScript() {
+            const ta = document.getElementById("apps-script-code");
+            ta.select();
+            document.execCommand("copy");
+            UIManager.toast("📋 Kode Google Apps Script berhasil disalin!", "success");
+        },
+
+        exportCSV() {
+            const students = this.getAllStudents();
+            let csv = "Nama Siswa,Level,Total XP,Total Bintang,Jawaban Benar,Jawaban Salah,Rata-rata (%)\n";
+            students.forEach(st => {
+                const tot = st.correct + st.wrong;
+                const avg = tot > 0 ? Math.round((st.correct / tot) * 100) : 0;
+                csv += `"${st.name}",${st.level},${st.xp},${st.stars},${st.correct},${st.wrong},${avg}%\n`;
+            });
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Laporan_GYMSTAR_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            UIManager.toast("📥 Laporan hasil belajar (.csv) berhasil diunduh!", "success");
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 8. UI MANAGER (NAVIGATION, RENDERING, PARTICLES, TOAST)
+     * ==========================================================
+     */
+    const UIManager = {
+        showScreen(screenId) {
+            document.querySelectorAll(".app-screen").forEach(s => s.classList.remove("active"));
+            const target = document.getElementById(screenId);
+            if (target) target.classList.add("active");
+
+            const nav = document.getElementById("top-navbar");
+            nav.style.display = screenId === "screen-splash" ? "none" : "block";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            this.refreshStats();
+
+            if (screenId === "screen-gymstar") {
+                this.renderWorlds();
+                this.renderDailyMissions();
+                this.renderAvatars();
+                this.renderBadges();
+                this.renderLeaderboard();
+            }
+        },
+
+        startAdventure() {
+            AudioEngine.playVictory();
+            this.showScreen("screen-home");
+        },
+
+        refreshStats() {
+            const s = StorageManager.state;
+            const modeLabels = {
+                practice: "Latihan Cerdas",
+                timed: "Tantangan Waktu",
+                adventure: "Petualangan Numerasi"
+            };
+
+            // Count completed levels out of 60
+            let completedLevels = 0;
+            for (let w = 0; w < 6; w++) {
+                for (let l = 1; l <= 10; l++) {
+                    if (s.worldsProgress[w][l].completed) completedLevels++;
+                }
+            }
+            const progressPct = Math.round((completedLevels / 60) * 100);
+
+            // Navbar
+            document.getElementById("nav-stars").textContent = s.totalStars;
+            document.getElementById("nav-level").textContent = s.playerLevel;
+
+            // Home
+            document.getElementById("home-avatar").textContent = s.avatar;
+            document.getElementById("home-player-name").textContent = s.playerName;
+            document.getElementById("home-stars").textContent = s.totalStars;
+            document.getElementById("home-xp").textContent = s.xp;
+            document.getElementById("home-level").textContent = s.playerLevel;
+            document.getElementById("home-solved").textContent = s.totalSolved;
+
+            // Mode screen
+            document.getElementById("current-mode-label").textContent = modeLabels[s.currentMode];
+            document.getElementById("mode-timer-preview").textContent = s.settings.timerSeconds;
+
+            // GYMSTAR Dashboard
+            document.getElementById("gym-avatar").textContent = s.avatar;
+            document.getElementById("gym-name").textContent = s.playerName;
+            document.getElementById("gym-level").textContent = s.playerLevel;
+            document.getElementById("gym-mode-badge").textContent = modeLabels[s.currentMode];
+            document.getElementById("gym-stars").textContent = s.totalStars;
+            document.getElementById("gym-solved").textContent = s.totalSolved;
+            document.getElementById("gym-progress-pct").textContent = `${progressPct}%`;
+
+            const xpInLevel = s.xp % 500;
+            document.getElementById("gym-xp-bar").style.width = `${(xpInLevel / 500) * 100}%`;
+            document.getElementById("gym-xp-text").textContent = `${xpInLevel} / 500 XP`;
+        },
+
+        selectGameMode(mode) {
+            AudioEngine.playClick();
+            StorageManager.state.currentMode = mode;
+            StorageManager.save();
+            const names = { practice: "Latihan Cerdas", timed: "Tantangan Waktu", adventure: "Petualangan Numerasi" };
+            this.toast(`🎮 Mode aktif: ${names[mode]}! Pilih dunia di GYMSTAR.`, "info");
+            this.showScreen("screen-gymstar");
+        },
+
+        continueAdventure() {
+            // Find first unlocked & not yet completed level
+            const wp = StorageManager.state.worldsProgress;
+            for (let w = 0; w < 6; w++) {
+                for (let l = 1; l <= 10; l++) {
+                    if (wp[w][l].unlocked && !wp[w][l].completed) {
+                        QuizEngine.startLevel(w, l);
+                        return;
+                    }
+                }
+            }
+            QuizEngine.startLevel(0, 1);
+        },
+
+        openGymstarTab(tabName) {
+            this.showScreen("screen-gymstar");
+            this.switchGymstarTab(tabName);
+        },
+
+        switchGymstarTab(tabName) {
+            AudioEngine.playClick();
+            document.querySelectorAll(".gym-tab-pane").forEach(p => p.classList.add("d-none"));
+            const pane = document.getElementById(`gym-tab-${tabName}`);
+            if (pane) pane.classList.remove("d-none");
+
+            document.querySelectorAll(".gym-tab-btn").forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.remove("btn-glass");
+                    btn.classList.add("btn-cyan");
+                } else {
+                    btn.classList.remove("btn-cyan");
+                    btn.classList.add("btn-glass");
+                }
+            });
+        },
+
+        renderWorlds() {
+            const grid = document.getElementById("worlds-grid");
+            grid.innerHTML = "";
+            const wp = StorageManager.state.worldsProgress;
+
+            WORLDS_CONFIG.forEach(w => {
+                let earnedStars = 0, completedCount = 0;
+                for (let l = 1; l <= 10; l++) {
+                    earnedStars += wp[w.id][l].stars || 0;
+                    if (wp[w.id][l].completed) completedCount++;
+                }
+
+                const col = document.createElement("div");
+                col.className = "col-md-6 col-lg-4";
+                col.innerHTML = `
+                    <div class="world-card h-100 d-flex flex-column justify-content-between" style="background:${w.gradient};" onclick="UIManager.openWorldLevels(${w.id})">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-dark bg-opacity-50 rounded-pill px-3 py-1">Dunia ${w.id + 1}</span>
+                                <span class="badge bg-dark bg-opacity-50 text-warning rounded-pill px-3 py-1">
+                                    <i class="fa-solid fa-star me-1"></i>${earnedStars}/30
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="rounded-4 bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width:56px;height:56px;font-size:1.8rem;">${w.emoji}</div>
+                                <h4 class="mb-0 text-white">${w.name}</h4>
+                            </div>
+                            <p class="small text-white opacity-90 mb-3">${w.desc}</p>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between small text-white fw-bold mb-1">
+                                <span>Progres Level</span>
+                                <span>${completedCount}/10 Level</span>
+                            </div>
+                            <div class="progress bg-dark bg-opacity-25" style="height:8px;border-radius:8px;">
+                                <div class="progress-bar bg-warning" style="width:${completedCount * 10}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        },
+
+        openWorldLevels(worldId) {
+            AudioEngine.playClick();
+            const w = WORLDS_CONFIG[worldId];
+            const wp = StorageManager.state.worldsProgress[worldId];
+
+            const iconEl = document.getElementById("level-world-icon");
+            iconEl.style.background = w.gradient;
+            iconEl.textContent = w.emoji;
+            document.getElementById("level-world-title").textContent = w.name;
+            document.getElementById("level-world-desc").textContent = w.desc;
+
+            const grid = document.getElementById("levels-grid");
+            grid.innerHTML = "";
+
+            for (let l = 1; l <= 10; l++) {
+                const lv = wp[l];
+                const col = document.createElement("div");
+                col.className = "col-6 col-sm-4 col-md-3 col-lg-2";
+
+                const stateClass = lv.completed ? "completed" : lv.unlocked ? "unlocked" : "locked";
+                const starsHtml = [1, 2, 3].map(s =>
+                    `<i class="fa-solid fa-star ${s <= lv.stars ? 'text-warning' : 'text-white opacity-25'}"></i>`
+                ).join(" ");
+
+                col.innerHTML = `
+                    <div class="level-node ${stateClass} h-100" onclick="${lv.unlocked ? `QuizEngine.startLevel(${worldId}, ${l})` : `UIManager.toast('Selesaikan Level ${l - 1} dulu ya!', 'info')`}">
+                        <div class="small text-uppercase opacity-75 fw-bold">Level</div>
+                        <div class="font-game fs-2 fw-bold my-1">
+                            ${lv.unlocked ? l : '<i class="fa-solid fa-lock fs-4"></i>'}
+                        </div>
+                        <div class="mb-1">${starsHtml}</div>
+                        <small class="opacity-75">${lv.bestScore > 0 ? lv.bestScore + ' pts' : '10 Soal'}</small>
+                    </div>
+                `;
+                grid.appendChild(col);
+            }
+
+            this.showScreen("screen-levels");
+        },
+
+        renderDailyMissions() {
+            const list = document.getElementById("daily-missions-list");
+            list.innerHTML = "";
+            StorageManager.state.dailyMissions.tasks.forEach(t => {
+                const pct = Math.min(100, Math.round((t.progress / t.target) * 100));
+                const ready = t.progress >= t.target && !t.claimed;
+                const div = document.createElement("div");
+                div.className = "p-3 rounded-4 bg-white bg-opacity-10 d-flex flex-wrap justify-content-between align-items-center gap-3";
+                div.innerHTML = `
+                    <div class="flex-grow-1">
+                        <div class="fw-bold mb-1">${t.text}</div>
+                        <div class="progress bg-dark mb-1" style="height:8px;max-width:340px;">
+                            <div class="progress-bar bg-warning" style="width:${pct}%;"></div>
+                        </div>
+                        <small class="text-info">${t.progress}/${t.target} • Hadiah: +${t.rewardStars} ⭐ & +${t.rewardXp} XP</small>
+                    </div>
+                    <div>
+                        ${t.claimed
+                            ? '<span class="badge bg-success px-3 py-2 rounded-pill"><i class="fa-solid fa-check me-1"></i>Diklaim</span>'
+                            : ready
+                                ? `<button class="btn-game btn-gold py-2 px-3 btn-sm" onclick="UIManager.claimMission('${t.id}')">Klaim Hadiah!</button>`
+                                : '<span class="badge bg-secondary px-3 py-2 rounded-pill">Berjalan</span>'
+                        }
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        },
+
+        claimMission(id) {
+            const task = StorageManager.state.dailyMissions.tasks.find(t => t.id === id);
+            if (!task || task.claimed || task.progress < task.target) return;
+            task.claimed = true;
+            StorageManager.state.bonusStars = (StorageManager.state.bonusStars || 0) + task.rewardStars;
+            StorageManager.addXP(task.rewardXp);
+            StorageManager.save();
+            AudioEngine.playVictory();
+            this.toast(`🎁 Hadiah Misi Diklaim! +${task.rewardStars} Bintang & +${task.rewardXp} XP`, "gold");
+            this.refreshStats();
+            this.renderDailyMissions();
+        },
+
+        renderAvatars() {
+            const grid = document.getElementById("avatars-grid");
+            grid.innerHTML = "";
+            const s = StorageManager.state;
+            AVATARS_LIST.forEach(av => {
+                const unlocked = s.totalStars >= av.reqStars;
+                const isActive = s.avatar === av.emoji;
+                const card = document.createElement("div");
+                card.className = "text-center p-2 rounded-4 bg-white bg-opacity-10";
+                card.style.width = "116px";
+                card.innerHTML = `
+                    <div class="avatar-option mx-auto mb-2 ${isActive ? 'active-avatar' : ''} ${!unlocked ? 'opacity-50' : ''}"
+                         onclick="${unlocked ? `UIManager.selectAvatar('${av.emoji}')` : `UIManager.toast('Butuh ${av.reqStars} Bintang untuk membuka ${av.name}!', 'info')`}">
+                        ${unlocked ? av.emoji : '🔒'}
+                    </div>
+                    <div class="small fw-bold lh-1 mb-1">${av.name}</div>
+                    <small class="text-warning" style="font-size:0.72rem;">${av.reqStars === 0 ? 'Gratis' : av.reqStars + ' ⭐'}</small>
+                `;
+                grid.appendChild(card);
+            });
+        },
+
+        selectAvatar(emoji) {
+            StorageManager.state.avatar = emoji;
+            StorageManager.save();
+            AudioEngine.playClick();
+            this.refreshStats();
+            this.renderAvatars();
+            this.toast(`Avatar diperbarui ke ${emoji}!`, "success");
+        },
+
+        renderBadges() {
+            const grid = document.getElementById("badges-grid");
+            grid.innerHTML = "";
+            const s = StorageManager.state;
+            BADGES_LIST.forEach(b => {
+                const earned = b.check(s);
+                const col = document.createElement("div");
+                col.className = "col-6 col-md-4";
+                col.innerHTML = `
+                    <div class="p-3 rounded-4 h-100 text-center ${earned ? 'bg-white bg-opacity-10 border border-warning' : 'bg-dark bg-opacity-50 opacity-50'}">
+                        <i class="fa-solid ${b.icon} fa-2x mb-2" style="color:${earned ? b.color : '#64748b'};"></i>
+                        <div class="font-game fw-bold">${b.title}</div>
+                        <small class="opacity-75 d-block">${b.desc}</small>
+                        <span class="badge mt-2 ${earned ? 'bg-warning text-dark' : 'bg-secondary'}">${earned ? 'TERBUKA' : 'TERKUNCI'}</span>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        },
+
+        renderLeaderboard() {
+            const tbody = document.getElementById("leaderboard-tbody");
+            const students = TeacherManager.getAllStudents().sort((a, b) => b.xp - a.xp);
+            tbody.innerHTML = "";
+            students.forEach((st, idx) => {
+                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+                const isMe = st.name.includes("(Aktif)");
+                const tr = document.createElement("tr");
+                if (isMe) tr.style.background = "rgba(0, 240, 255, 0.14)";
+                tr.innerHTML = `
+                    <td class="fs-5 fw-bold">${medal}</td>
+                    <td><span class="me-2 fs-5">${st.avatar}</span><strong>${st.name}</strong></td>
+                    <td><span class="badge bg-info text-dark">Lv.${st.level}</span></td>
+                    <td class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i>${st.stars}</td>
+                    <td class="fw-bold text-success">${st.xp} XP</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        },
+
+        openProfileModal() {
+            document.getElementById("profile-name-input").value = StorageManager.state.playerName;
+            const box = document.getElementById("profile-quick-avatars");
+            box.innerHTML = "";
+            AVATARS_LIST.filter(a => StorageManager.state.totalStars >= a.reqStars).forEach(av => {
+                const btn = document.createElement("button");
+                btn.className = `avatar-option ${StorageManager.state.avatar === av.emoji ? 'active-avatar' : ''}`;
+                btn.style.width = "54px";
+                btn.style.height = "54px";
+                btn.style.fontSize = "1.6rem";
+                btn.textContent = av.emoji;
+                btn.onclick = () => {
+                    StorageManager.state.avatar = av.emoji;
+                    box.querySelectorAll(".avatar-option").forEach(b => b.classList.remove("active-avatar"));
+                    btn.classList.add("active-avatar");
+                };
+                box.appendChild(btn);
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("profileModal")).show();
+        },
+
+        saveProfile() {
+            const name = document.getElementById("profile-name-input").value.trim();
+            if (name) StorageManager.state.playerName = name;
+            StorageManager.save();
+            this.refreshStats();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("profileModal")).hide();
+            this.toast("✨ Profil penjelajah berhasil diperbarui!", "success");
+        },
+
+        toast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            el.className = "custom-toast";
+            const colors = { info: "#00f0ff", success: "#10b981", gold: "#fbbf24" };
+            el.style.borderLeftColor = colors[type] || "#00f0ff";
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.3s ease";
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        },
+
+        initCosmicBackground() {
+            const canvas = document.getElementById("bg-particles-canvas");
+            const ctx = canvas.getContext("2d");
+            let stars = [];
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                stars = Array.from({ length: 70 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.2 + 0.5,
+                    vy: -(Math.random() * 0.35 + 0.1),
+                    alpha: Math.random() * 0.8 + 0.2
+                }));
+            };
+
+            resize();
+            window.addEventListener("resize", resize);
+
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(st => {
+                    st.y += st.vy;
+                    if (st.y < 0) { st.y = canvas.height; st.x = Math.random() * canvas.width; }
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            };
+            draw();
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 9. BOOTSTRAP APPLICATION ON WINDOW LOAD
+     * ==========================================================
+     */
+    window.onload = function () {
+        StorageManager.load();
+        UIManager.initCosmicBackground();
+        UIManager.refreshStats();
+    };
+    </script>
+</body>
+</html>
