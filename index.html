@@ -592,6 +592,93 @@
             color: #fff;
         }
 
+        /* Developer Profile Screen Styles */
+        .dev-profile-shell {
+            background-color: rgba(11, 7, 36, 0.92);
+            background-image: radial-gradient(rgba(0, 240, 255, 0.16) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            border: 1.5px solid rgba(139, 92, 246, 0.35);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .dev-avatar-ring {
+            width: 220px;
+            height: 220px;
+            padding: 6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 48%, #a855f7 100%);
+            box-shadow: 0 0 36px rgba(0, 240, 255, 0.35);
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .dev-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #e2e8f0;
+            border: 4px solid #0f172a;
+        }
+
+        .dev-verified-badge {
+            position: absolute;
+            right: 10px;
+            bottom: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #10b981;
+            border: 4px solid #0b0724;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.55);
+        }
+
+        .dev-tagline-box {
+            background: linear-gradient(90deg, rgba(14, 116, 144, 0.35) 0%, rgba(109, 40, 217, 0.38) 100%);
+            border: 1.5px solid rgba(0, 240, 255, 0.32);
+            border-radius: 18px;
+            padding: 16px 20px;
+        }
+
+        .dev-info-tile {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            height: 100%;
+        }
+
+        .dev-school-card {
+            background: rgba(24, 18, 66, 0.85);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 12px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 100%;
+        }
+
+        .dev-school-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #fff;
+            padding: 4px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
         /* Responsive Tweaks */
         @media (max-width: 576px) {
             .btn-game { padding: 10px 16px; font-size: 0.95rem; }
@@ -638,6 +725,9 @@
                     <button class="btn btn-sm btn-glass rounded-pill px-3" onclick="TeacherManager.openPinModal()" title="Mode Guru">
                         <i class="fa-solid fa-chalkboard-user text-info"></i> <span class="d-none d-md-inline">Guru</span>
                     </button>
+                    <button class="btn btn-sm btn-cyan rounded-pill px-3 fw-bold" onclick="DevProfileManager.openScreen()" title="Profil Pengembang Aplikasi">
+                        <i class="fa-solid fa-id-card"></i> <span>Profil</span>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -659,10 +749,13 @@
             <div class="floating-digit-chip d-none d-md-flex" style="bottom:11%;right:26%;background:linear-gradient(135deg,#14b8a6,#5eead4);color:#042f2e;animation-delay:2.9s;">9</div>
 
             <div class="container text-center position-relative" style="max-width:720px;z-index:3;">
-                <!-- Top Music Toggle on Splash -->
-                <div class="d-flex justify-content-end mb-3">
+                <!-- Top Music & Profile Toggle on Splash -->
+                <div class="d-flex justify-content-end gap-2 mb-3">
                     <button class="btn-game btn-glass btn-sm py-2 px-3" onclick="AudioEngine.toggleMusic()" id="splash-music-btn">
                         <i class="fa-solid fa-music"></i> <span>Musik: OFF</span>
+                    </button>
+                    <button class="btn-game btn-cyan btn-sm py-2 px-3" onclick="DevProfileManager.openScreen()" title="Profil Pengembang Aplikasi">
+                        <i class="fa-solid fa-id-card"></i> <span>Profil</span>
                     </button>
                 </div>
 
@@ -1445,6 +1538,149 @@
                 </div>
             </div>
         </section>
+
+        <!-- =========================================================
+             10. PROFIL PENGEMBANG APLIKASI
+        ========================================================== -->
+        <section id="screen-dev-profile" class="app-screen py-4 px-3">
+            <div class="container-xl">
+                <div class="dev-profile-shell">
+                    <!-- Top Header Bar -->
+                    <div class="glass-card px-4 py-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-radius:18px;">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle text-dark" style="width:38px;height:38px;background:linear-gradient(135deg,#fde047,#f59e0b);">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <h5 class="mb-0 font-game text-info fw-bold" style="letter-spacing:0.8px;">PROFIL PENGEMBANG APLIKASI</h5>
+                        </div>
+                        <span id="dev-app-badge" class="badge rounded-pill px-3 py-2 bg-dark bg-opacity-75 border border-secondary text-light">AR Numerasi Cerdas • 2026</span>
+                    </div>
+
+                    <!-- Main 2-Column Profile Content -->
+                    <div class="row g-4 align-items-center">
+                        <!-- Left Column: Circular Photo + School Badge -->
+                        <div class="col-lg-4 text-center">
+                            <div class="dev-avatar-ring mb-4">
+                                <img id="dev-photo-img" src="https://placehold.co/300x300/1e1b4b/00f0ff?text=Foto+Profil" alt="Foto Pengembang" onerror="this.onerror=null;this.src='https://placehold.co/300x300/1e1b4b/00f0ff?text=Foto+Profil';">
+                                <div class="dev-verified-badge" title="Pengembang Terverifikasi">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                            </div>
+
+                            <div class="dev-school-card text-start mx-auto">
+                                <img id="dev-school-logo-img" class="dev-school-logo" src="https://placehold.co/100x100/ffffff/0066ff?text=LOGO" alt="Logo Sekolah" onerror="this.onerror=null;this.src='https://placehold.co/100x100/ffffff/0066ff?text=LOGO';">
+                                <div class="lh-sm">
+                                    <div class="text-info fw-bold" style="font-size:0.72rem;letter-spacing:1px;">INSTANSI PENDIDIKAN</div>
+                                    <div id="dev-school-card-name" class="fw-bold text-white" style="font-size:0.95rem;">SMA Negeri Unggul Pidie Jaya</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Bio Card + PIN-Protected Link Editor -->
+                        <div class="col-lg-8">
+                            <!-- Bio & Info Card -->
+                            <div class="glass-card p-4 mb-4">
+                                <span id="dev-role-badge" class="badge rounded-pill px-3 py-2 mb-3" style="background:rgba(6,182,212,0.18);color:#22d3ee;border:1px solid rgba(34,211,238,0.45);">Guru & Pengembang Media Numerasi</span>
+                                <h1 id="dev-name-text" class="fw-bold text-white mb-1" style="font-size:clamp(1.8rem,4vw,2.6rem);">Zainal Abidin, S.Pd.</h1>
+                                <p id="dev-subtitle-text" class="text-light opacity-75 mb-4">SMA Negeri Unggul Pidie Jaya • Kabupaten Pidie Jaya, Aceh</p>
+
+                                <!-- Tagline Inovasi -->
+                                <div class="dev-tagline-box mb-4">
+                                    <div class="text-info fw-bold mb-1" style="font-size:0.78rem;letter-spacing:1px;">TAGLINE INOVASI</div>
+                                    <div id="dev-tagline-text" class="fw-bold fst-italic text-warning fs-5">"Inovasi Digital untuk Kemajuan Pendidikan Indonesia."</div>
+                                </div>
+
+                                <!-- 2x2 Info Grid -->
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="dev-info-tile">
+                                            <i class="fa-solid fa-school fa-lg text-info"></i>
+                                            <div class="lh-sm">
+                                                <small class="text-light opacity-50 d-block">Unit Kerja</small>
+                                                <strong id="dev-unit-text" class="text-white">SMA Negeri Unggul Pidie Jaya</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dev-info-tile">
+                                            <i class="fa-solid fa-location-dot fa-lg" style="color:#c084fc;"></i>
+                                            <div class="lh-sm">
+                                                <small class="text-light opacity-50 d-block">Wilayah</small>
+                                                <strong id="dev-region-text" class="text-white">Kabupaten Pidie Jaya, Aceh</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dev-info-tile">
+                                            <i class="fa-solid fa-calculator fa-lg text-success"></i>
+                                            <div class="lh-sm">
+                                                <small class="text-light opacity-50 d-block">Bidang Studi</small>
+                                                <strong id="dev-subject-text" class="text-white">Numerasi & Matematika • Kurikulum Merdeka</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dev-info-tile">
+                                            <i class="fa-solid fa-calendar-check fa-lg text-warning"></i>
+                                            <div class="lh-sm">
+                                                <small class="text-light opacity-50 d-block">Tahun Pengembangan</small>
+                                                <strong id="dev-year-text" class="text-white">2026</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Card: PIN-Protected Photo & Logo Link Uploader -->
+                            <div class="glass-card p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <div class="d-flex align-items-center gap-2 text-info fw-bold small">
+                                        <i class="fa-regular fa-image"></i>
+                                        <span>Ganti Tautan Foto Profil / Logo Sekolah (Pratinjau Langsung)</span>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button id="btn-dev-lock-toggle" class="btn btn-sm btn-warning rounded-pill px-3 fw-bold text-dark" onclick="DevProfileManager.handleLockClick()">
+                                            <i class="fa-solid fa-lock me-1"></i> Buka dengan PIN
+                                        </button>
+                                        <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" onclick="UIManager.showScreen('screen-home')">
+                                            <i class="fa-solid fa-house me-1"></i> Beranda
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Locked Notice (Default State) -->
+                                <div id="dev-editor-locked" class="p-3 rounded-4 bg-dark bg-opacity-50 border border-secondary border-opacity-50 text-center">
+                                    <i class="fa-solid fa-shield-halved text-warning me-2"></i>
+                                    <span class="small text-light opacity-75">Kotak tautan foto profil & logo sekolah terkunci. Klik <strong>Buka dengan PIN</strong> untuk mengubahnya.</span>
+                                </div>
+
+                                <!-- Unlocked Input Boxes (Shown ONLY after entering valid PIN) -->
+                                <div id="dev-editor-unlocked" class="d-none">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <input type="url" id="dev-photo-url-input" class="form-control form-control-futuristic" placeholder="Tempel URL foto profil Anda...">
+                                                <button class="btn btn-info fw-bold text-dark px-3" style="border-radius:0 14px 14px 0;" onclick="DevProfileManager.applyPhotoUrl()">Pasang</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <input type="url" id="dev-logo-url-input" class="form-control form-control-futuristic" placeholder="Tempel URL logo sekolah...">
+                                                <button class="btn fw-bold text-white px-3" style="background:#8b5cf6;border-radius:0 14px 14px 0;" onclick="DevProfileManager.applyLogoUrl()">Pasang</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="small text-light opacity-75 mt-3">
+                                    Tip: Anda juga dapat menempelkan link foto permanen pada variabel <code class="text-warning">DEVELOPER_PHOTO_URL</code> dan <code class="text-warning">SCHOOL_LOGO_URL</code> di bagian atas kode JavaScript file <code class="text-info">Index.html</code> ini.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
     <!-- =========================================================
@@ -1565,6 +1801,27 @@
         </div>
     </div>
 
+    <!-- Modal 6: PIN Verifikasi Edit Foto Profil & Logo Pengembang -->
+    <div class="modal fade" id="devPinModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card text-white border-warning">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title font-game"><i class="fa-solid fa-key text-warning me-2"></i>Verifikasi PIN Pengembang</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small opacity-75 mb-2">Masukkan PIN Pengembang yang ditentukan pada kode <code>Index.html</code> untuk membuka kotak tautan foto profil dan logo sekolah.</p>
+                    <input type="password" id="dev-pin-input" class="form-control form-control-futuristic text-center fs-4" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') DevProfileManager.verifyPin()">
+                    <div id="dev-pin-error" class="text-danger small mt-2 d-none">PIN tidak sesuai! Silakan coba lagi.</div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-game btn-glass py-2" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn-game btn-gold py-2" onclick="DevProfileManager.verifyPin()">Buka Akses</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- =========================================================
          EXTERNAL LIBRARIES (Bootstrap 5, Three.js, Tone.js)
     ========================================================== -->
@@ -1576,6 +1833,28 @@
          MODULAR APPLICATION ENGINE
     ========================================================== -->
     <script>
+    /**
+     * ==========================================================
+     * 0. KONFIGURASI PROFIL PENGEMBANG & PIN KHUSUS (INDEX.HTML)
+     * ==========================================================
+     * Tempelkan link foto profil & logo sekolah permanen Anda di bawah ini,
+     * dan atur PIN khusus pada variabel DEV_PROFILE_PIN.
+     */
+    const DEVELOPER_PHOTO_URL = "https://lh3.googleusercontent.com/d/1Tdg14mcPsiHvgiR7Zve9CjBHhfczrjtt"; // <-- Tempel link foto profil permanen Anda di sini (contoh: "https://.../foto.jpg")
+    const SCHOOL_LOGO_URL = "https://lh3.googleusercontent.com/d/1xJc-LiTJQa32kQOWw4tiNwWmhJ8VsyWr";     // <-- Tempel link logo sekolah permanen di sini (contoh: "https://.../logo.png")
+    const DEV_PROFILE_PIN = "2026"; // <-- Ubah PIN khusus pembuka kotak upload link foto & logo di sini
+
+    const DEV_PROFILE_CONFIG = {
+        appBadge: "AR Numerasi Cerdas • 2026",
+        role: "Guru & Pengembang Media Numerasi",
+        name: "Zainal Abidin, S.Pd.",
+        school: "SMA Negeri Unggul Pidie Jaya",
+        region: "Kabupaten Pidie Jaya, Aceh",
+        subject: "Numerasi & Matematika • Kurikulum Merdeka",
+        year: "2026",
+        tagline: "Inovasi Digital untuk Kemajuan Pendidikan Indonesia."
+    };
+
     /**
      * ==========================================================
      * 1. WORLD & GAME DATA CONFIGURATION
@@ -3179,6 +3458,143 @@
             a.click();
             URL.revokeObjectURL(url);
             UIManager.toast("📥 Laporan hasil belajar (.csv) berhasil diunduh!", "success");
+        }
+    };
+
+    /**
+     * ==========================================================
+     * 7B. DEVELOPER PROFILE MANAGER (PIN-PROTECTED MEDIA LINKS)
+     * ==========================================================
+     */
+    const DevProfileManager = {
+        STORAGE_KEY: "GYMSTAR_DEV_MEDIA_V1",
+        isUnlocked: false,
+
+        getSavedMedia() {
+            try {
+                const raw = localStorage.getItem(this.STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        },
+
+        saveMedia(data) {
+            try {
+                const current = this.getSavedMedia();
+                localStorage.setItem(this.STORAGE_KEY, JSON.stringify({ ...current, ...data }));
+            } catch (e) {}
+        },
+
+        openScreen() {
+            AudioEngine.playClick();
+            UIManager.showScreen("screen-dev-profile");
+            this.render();
+        },
+
+        render() {
+            const saved = this.getSavedMedia();
+            const defaultPhoto = "https://placehold.co/300x300/1e1b4b/00f0ff?text=Foto+Profil";
+            const defaultLogo = "https://placehold.co/100x100/ffffff/0066ff?text=LOGO";
+
+            const activePhoto = saved.photoUrl || DEVELOPER_PHOTO_URL || defaultPhoto;
+            const activeLogo = saved.logoUrl || SCHOOL_LOGO_URL || defaultLogo;
+
+            document.getElementById("dev-app-badge").textContent = DEV_PROFILE_CONFIG.appBadge;
+            document.getElementById("dev-role-badge").textContent = DEV_PROFILE_CONFIG.role;
+            document.getElementById("dev-name-text").textContent = DEV_PROFILE_CONFIG.name;
+            document.getElementById("dev-subtitle-text").textContent = `${DEV_PROFILE_CONFIG.school} • ${DEV_PROFILE_CONFIG.region}`;
+            document.getElementById("dev-tagline-text").textContent = `"${DEV_PROFILE_CONFIG.tagline}"`;
+            document.getElementById("dev-unit-text").textContent = DEV_PROFILE_CONFIG.school;
+            document.getElementById("dev-school-card-name").textContent = DEV_PROFILE_CONFIG.school;
+            document.getElementById("dev-region-text").textContent = DEV_PROFILE_CONFIG.region;
+            document.getElementById("dev-subject-text").textContent = DEV_PROFILE_CONFIG.subject;
+            document.getElementById("dev-year-text").textContent = DEV_PROFILE_CONFIG.year;
+
+            document.getElementById("dev-photo-img").src = activePhoto;
+            document.getElementById("dev-school-logo-img").src = activeLogo;
+
+            if (saved.photoUrl || DEVELOPER_PHOTO_URL) {
+                document.getElementById("dev-photo-url-input").value = saved.photoUrl || DEVELOPER_PHOTO_URL;
+            }
+            if (saved.logoUrl || SCHOOL_LOGO_URL) {
+                document.getElementById("dev-logo-url-input").value = saved.logoUrl || SCHOOL_LOGO_URL;
+            }
+
+            this.updateLockUI();
+        },
+
+        updateLockUI() {
+            const lockedBox = document.getElementById("dev-editor-locked");
+            const unlockedBox = document.getElementById("dev-editor-unlocked");
+            const toggleBtn = document.getElementById("btn-dev-lock-toggle");
+
+            if (this.isUnlocked) {
+                lockedBox.classList.add("d-none");
+                unlockedBox.classList.remove("d-none");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-lock-open me-1"></i> Kunci Kembali';
+                toggleBtn.className = "btn btn-sm btn-outline-warning rounded-pill px-3 fw-bold";
+            } else {
+                lockedBox.classList.remove("d-none");
+                unlockedBox.classList.add("d-none");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-lock me-1"></i> Buka dengan PIN';
+                toggleBtn.className = "btn btn-sm btn-warning rounded-pill px-3 fw-bold text-dark";
+            }
+        },
+
+        handleLockClick() {
+            AudioEngine.playClick();
+            if (this.isUnlocked) {
+                this.isUnlocked = false;
+                this.updateLockUI();
+                UIManager.toast("🔒 Kotak tautan foto & logo telah dikunci kembali.", "info");
+            } else {
+                document.getElementById("dev-pin-input").value = "";
+                document.getElementById("dev-pin-error").classList.add("d-none");
+                const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("devPinModal"));
+                modal.show();
+                setTimeout(() => document.getElementById("dev-pin-input").focus(), 250);
+            }
+        },
+
+        verifyPin() {
+            const inputPin = document.getElementById("dev-pin-input").value.trim();
+            if (inputPin === String(DEV_PROFILE_PIN)) {
+                this.isUnlocked = true;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById("devPinModal")).hide();
+                this.updateLockUI();
+                AudioEngine.playCorrect();
+                UIManager.toast("🔓 PIN benar! Silakan tempel tautan foto profil atau logo sekolah.", "success");
+            } else {
+                document.getElementById("dev-pin-error").classList.remove("d-none");
+                AudioEngine.playWrong();
+            }
+        },
+
+        applyPhotoUrl() {
+            if (!this.isUnlocked) return;
+            const url = document.getElementById("dev-photo-url-input").value.trim();
+            if (!url) {
+                UIManager.toast("Masukkan URL foto profil terlebih dahulu.", "info");
+                return;
+            }
+            document.getElementById("dev-photo-img").src = url;
+            this.saveMedia({ photoUrl: url });
+            AudioEngine.playCorrect();
+            UIManager.toast("🖼️ Foto profil pengembang berhasil dipasang!", "success");
+        },
+
+        applyLogoUrl() {
+            if (!this.isUnlocked) return;
+            const url = document.getElementById("dev-logo-url-input").value.trim();
+            if (!url) {
+                UIManager.toast("Masukkan URL logo sekolah terlebih dahulu.", "info");
+                return;
+            }
+            document.getElementById("dev-school-logo-img").src = url;
+            this.saveMedia({ logoUrl: url });
+            AudioEngine.playCorrect();
+            UIManager.toast("🏫 Logo sekolah berhasil dipasang!", "success");
         }
     };
 
